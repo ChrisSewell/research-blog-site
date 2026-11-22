@@ -1,0 +1,133 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name=referrer content="no-referrer"><meta name=color-scheme content="dark light"><title>Diicot's 86 MB kit: a PAM master password, a ghost account and a rootkit that hides one IP · devwr research</title><meta name=description content="An interrupted upload still held the whole rootkit half of a Diicot kit: PAM backdoor, NSS account, LD_PRELOAD hider, trojan tools and a GPU miner."><link rel=icon href=/favicon.svg type=image/svg+xml><link rel=stylesheet href=/css/site.min.5a21e188ce408fb18a56f747e8a40370db2005ab02ca9218deb4fd24805f5be3.css integrity="sha256-WiHhiM5Aj7GKVvdH6KQDcNsgBasCypIY3rT9JIBfW+M="></head><body><header class=site><a class=brand href=/><span class=prompt>></span> devwr<span class=slash>/</span>research<span class=cursor aria-hidden=true></span></a><nav><a href=/posts/>posts</a><a href=/about/>about</a><a href=/index.xml>rss</a></nav></header><main><article class=post><header class=post-head><p class=meta><time datetime=2026-11-22>22 November 2026</time> · 9 min read</p><h1>Diicot's 86 MB kit: a PAM master password, a ghost account and a rootkit that hides one IP</h1><p class=lede>An interrupted upload still held the whole rootkit half of a Diicot kit: PAM backdoor, NSS account, LD_PRELOAD hider, trojan tools and a GPU miner.</p></header><nav class=toc aria-label=Contents><p>Contents</p><nav id=TableOfContents><ul><li><a href=#structure>Structure</a></li><li><a href=#pam-backdoor-new>PAM backdoor (New)</a></li><li><a href=#the-ninel-account-new>The <code>ninel</code> account (New)</a></li><li><a href=#the-rootkit-new>The rootkit (New)</a></li><li><a href=#trojan-tools-new>Trojan tools (New)</a></li><li><a href=#the-installer-new>The installer (New)</a></li><li><a href=#the-gpu-miner-new>The GPU miner (New)</a></li><li><a href=#checking-a-host>Checking a host</a></li><li><a href=#iocs>IOCs</a></li><li><a href=#detection>Detection</a></li><li><a href=#not-found>Not found</a></li></ul></nav></nav><div class=prose><p>In November a Diicot SSH client pushed an 86,845,096-byte file to a honeypot. The upload was interrupted, but the part that arrived was enough: the rootkit half of the kit sits at the front. The rest is mostly GPU miner builds.</p><p>Static analysis, plus three runs in an air-gapped lab. eFeSpain has covered this crew&rsquo;s dropper, mesh bot and <code>Ciocolata</code> executor in detail (<a href=https://blog.efespain.com/en/diicot/>chapters 23 to 28, 33 and 34</a>). I could not find a public write-up of the parts marked <strong>New</strong> below.</p><h2 id=structure>Structure</h2><p>The kit is three UPX 4.24 layers, each a Go loader around stored payloads.</p><ol><li><strong>Kit</strong>, 86.8 MB. A 2.7 MB garble-obfuscated Go loader and two blobs. One blob is the 41 MB build below. The other, about 45 MB, I have never seen.</li><li><strong>41 MB build.</strong> Truncated copies are on MalwareBazaar (<code>849c3931…</code>, <code>eec06a12…</code>). It unpacks to a 5 MB garbled Go installer, eleven bundled files, and one more nested build.</li><li><strong>GPU miner dropper</strong>, 35 to 40 MB. A complete sibling is on MalwareBazaar (<code>136ac546…</code>).</li></ol><p>All eleven bundled files were complete in the part I hold.</p><div class=table-wrap><table><thead><tr><th>File</th><th>Size</th><th>Status</th></tr></thead><tbody><tr><td data-label=File>NSS module <code>libnss_ninel.so.2</code></td><td data-label=Size>12,928</td><td data-label=Status>On MalwareBazaar</td></tr><tr><td data-label=File>Trojan <code>chattr</code></td><td data-label=Size>26,752</td><td data-label=Status><strong>New</strong>, submitted</td></tr><tr><td data-label=File>Trojan <code>kill</code></td><td data-label=Size>27,136</td><td data-label=Status>On MalwareBazaar</td></tr><tr><td data-label=File>Trojan <code>passwd</code> / <code>chpasswd</code></td><td data-label=Size>32,832</td><td data-label=Status><strong>New</strong>, submitted</td></tr><tr><td data-label=File>Trojan <code>rm</code></td><td data-label=Size>52,544</td><td data-label=Status><strong>New</strong>, submitted</td></tr><tr><td data-label=File>PAM installer</td><td data-label=Size>83,616</td><td data-label=Status><strong>New</strong>, submitted</td></tr><tr><td data-label=File>PAM module <code>pam_master.so</code></td><td data-label=Size>13,096</td><td data-label=Status>On MalwareBazaar</td></tr><tr><td data-label=File>LD_PRELOAD rootkit <code>processhider</code></td><td data-label=Size>166,464</td><td data-label=Status>On MalwareBazaar</td></tr><tr><td data-label=File>Go helper</td><td data-label=Size>768,576</td><td data-label=Status><strong>New</strong>, submitted</td></tr><tr><td data-label=File><code>Ciocolata</code> executor (<code>/tmp/cache</code>)</td><td data-label=Size>850,752</td><td data-label=Status><strong>New</strong> packing; inner file known</td></tr><tr><td data-label=File>XMRig</td><td data-label=Size>2,484,928</td><td data-label=Status><strong>New</strong>, submitted</td></tr></tbody></table></div><h2 id=pam-backdoor-new>PAM backdoor (New)</h2><p><code>pam_master.so</code> is six small functions, not stripped, built with GCC 4.8.5 on CentOS 7.</p><ul><li>It reads a SHA-512 crypt hash from <code>/etc/.pm</code>. If the file is missing it uses a built-in hash with the salt <code>$6$cONA0kbmpUGiT1Vt$</code>.</li><li>If the typed password matches and the user exists, it returns success and sets a PAM data item <code>pmf</code>. Anything else returns <code>PAM_IGNORE</code>, so normal logins behave as before.</li><li>The account hook succeeds when <code>pmf</code> is set, which lets locked and expired accounts in.</li></ul><p>One password logs in as any existing account, through sshd, su and sudo. The installer&rsquo;s log line says this build uses the built-in hash, so the password is the same on every victim. I am not publishing the full hash.</p><p>The installer is a static C program with Romanian messages (<code>[-] ruleaza ca root</code>). It prints nothing unless it is given the flag <code>--fifnmsdifnsd</code>. It handles Debian, Ubuntu, CentOS 7 and RHEL 8+ (through <code>authselect</code>), inserts <code>auth [success=done default=ignore] pam_master.so</code> above <code>pam_unix.so</code>, and backs up each file as <code>*.pm-bak</code>. It then tests the stack with <code>su</code> against a user that does not exist, and rolls back if PAM hangs.</p><h2 id=the-ninel-account-new>The <code>ninel</code> account (New)</h2><p>The NSS module answers for one account that is in no file: <code>ninel</code>, uid and gid 9999, home <code>/dev/null</code>, shell <code>/bin/bash</code>, locked password. It needs <code>files ninel</code> in <code>/etc/nsswitch.conf</code>. The account logs in by key (<code>AuthorizedKeysFile /var/tmp/updates-20260202</code> in a <code>Match User ninel</code> block) and has passwordless sudo through <code>/etc/sudoers.d/99-ninel-root</code>.</p><h2 id=the-rootkit-new>The rootkit (New)</h2><p><code>processhider</code> is loaded from <code>/etc/ld.so.preload</code> as <code>/usr/local/lib/libnss_cache.so</code>. It hooks 91 libc functions.</p><p><strong>What it hides</strong></p><ul><li>Processes owned by uid 9999, processes carrying marker variables, and 17 fixed names such as <code>systemd-resolved-helper</code>, <code>dbus-system-helper</code>, <code>cache-service</code> and <code>ssshd</code>.</li><li>119 fixed paths, 39 more under every home directory, and its own library in <code>/proc/*/maps</code> (shown as <code>libnss_files.so.2</code>).</li><li>Load. It serves fake <code>/proc/stat</code>, <code>/proc/loadavg</code>, <code>/proc/meminfo</code> and <code>sysinfo()</code>.</li><li>Lines in shell history and auth logs that contain any of 18 words, including <code>curl</code>, <code>wget</code>, <code>cache</code> and <code>ninel</code>.</li><li>Sockets. A connection disappears from <code>ss</code>, <code>netstat</code> and <code>/proc/net/tcp</code> if it belongs to a hidden process, is owned by uid 9999, uses port 222, or touches <strong>91.92.47[.]220</strong>.</li></ul><p>That last address is the only one in the rootkit, stored as <code>DC2F5C5B</code>, the way <code>/proc/net/tcp</code> prints it. It is the <code>Ciocolata</code> C2 that eFeSpain documented on port 222, and the executor is one of the eleven bundled files. The rootkit exists in part to hide that one session.</p><p><strong>What it blocks</strong></p><p>Deleting, renaming, remounting or changing its files; signals and <code>ptrace</code> against its processes; <code>ld.so --preload</code> tricks; and 49 busybox applets an analyst would reach for.</p><p><strong>What it repairs</strong></p><p>If someone removes the nsswitch line, the PAM lines, the sshd block, the cron files, the systemd units or the SSH key, it writes them back.</p><p><strong>Who sees the truth</strong></p><p>Any process with <code>MARINICA_BISCUITE</code> or <code>LANG_OVERRIDE____</code> in its environment, uid 9999, and a process named <code>unhide</code>. The installer sets <code>MARINICA_BISCUITE=1</code> for its own processes. From the code, and untested on a live victim: a shell started with that variable should get unfiltered output, and so should any statically linked tool.</p><h2 id=trojan-tools-new>Trojan tools (New)</h2><p><code>rm</code>, <code>chattr</code>, <code>kill</code> and <code>passwd</code> are replaced with small static programs written to look like the originals: same usage text, same messages, version strings <code>rm (GNU coreutils) 9.1</code>, <code>chattr 1.47.2</code> and <code>chpasswd from shadow 4.13</code>. The real tools are kept as <code>/usr/libexec/.rm</code>, <code>.chatattr</code> and <code>.kill</code>.</p><ul><li><strong><code>rm</code></strong> removes nothing under 22 protected paths and returns success. With <code>-v</code> it prints <code>removed '&lt;path>'</code>.</li><li><strong><code>chattr</code></strong> lets flags be added to protected files and ignores requests to remove them. An admin cannot clear the immutable bit with it.</li><li><strong><code>kill</code></strong> skips any process that carries the kit&rsquo;s marker variables or is named <code>ninel</code>.</li><li><strong><code>passwd</code></strong> changes the password for real, then sends it in <code>GET /pass?pass=…</code> to 91.92.47[.]220 on port 1010, with <code>User-Agent: curl/7.68.0</code>. Called with the single argument <code>pollo</code> it prints <code>pollo</code> and exits.</li></ul><p>The installer sets the trojans&rsquo; timestamps to one fixed moment on <code>2024-01-15</code> and makes them immutable.</p><h2 id=the-installer-new>The installer (New)</h2><p>The 5 MB Go installer is obfuscated with garble, so every string is built and decoded on the stack. I emulated only the instructions before each string conversion and recovered 1,374 of them. It could not be run: every public copy is missing the end of the file.</p><ul><li>A hidden worker and a watchdog restart each other.</li><li>As root it renames itself <code>[kworker/…]</code>. Otherwise it poses as <code>nginx: worker process</code>, <code>postgres: checkpointer</code> and similar.</li><li>A check cycle runs forever: verify the backdoors, kill other processes above 60% CPU, restart the miners, restore backups, scrub traces. It scores itself from <code>5/5 PERFECT</code> to <code>0/5 DEAD</code>.</li><li>It saves root&rsquo;s password hash and, if an admin changes the password, puts the old one back.</li><li>Persistence: systemd units, cron, <code>rc.local</code>, shell rc files, desktop autostart, eleven backup copies, and an initramfs hook.</li></ul><p>The initramfs hook (<code>/etc/initramfs-tools/hooks/zz-system-service</code>) is a re-infection path. It puts the payload in the boot image as <code>/sbin/system-service</code> with an <code>init-bottom</code> script. On every boot, before the real root takes over, the script copies the payload back to <code>/usr/local/lib/.system-service</code> and rewrites <code>/etc/cron.d/systemd-boot-early</code>. Cleaning the disk without rebuilding the initramfs brings the infection back. The installer validates the rebuilt image and reverts if it comes out broken.</p><p>Setup runs in a fixed order: unpack the bundled files, wrap <code>apt</code> and <code>apt-get</code>, create <code>ninel</code>, run the PAM installer, install the trojan tools, write the sudoers file, probe for a GPU. The installer carries no network address of its own.</p><h2 id=the-gpu-miner-new>The GPU miner (New)</h2><p>The complete sibling ran in the lab with fake <code>nvidia-smi</code> and <code>lspci</code> scripts. It made no network connections. It kills every process <code>nvidia-smi</code> lists as using the GPU, rewrites root&rsquo;s crontab, and starts WildRig Multi:</p><pre tabindex=0><code>./wildrig-multi --algo pearlhash --url pool.pearlhash[.]xyz:9000
+    --user prl1psmlfj2egux4cavxglq3l32cxg08lfw9vvnf9z4jnnfarf6xr3w6qrg6he4
+    --worker 1x3080 --pearlhash-kernel 2
+</code></pre><p>The worker name is the GPU count and model. So the crew runs XMRig on CPUs and WildRig on GPUs, and the GPU probes in its SSH recon decide which a victim gets. The pool is public, not crew infrastructure.</p><h2 id=checking-a-host>Checking a host</h2><p>From rescue media, or with static tools:</p><ul><li><code>/etc/ld.so.preload</code> naming <code>libnss_cache.so</code></li><li><code>ninel</code> in <code>/etc/nsswitch.conf</code>; any process with uid 9999</li><li><code>/etc/.pm</code>, <code>pam_master.so</code>, <code>*.pm-bak</code> next to PAM files</li><li><code>/usr/libexec/.rm</code>, <code>.kill</code>, <code>.chatattr</code>, <code>.apt</code></li><li><code>rm</code>, <code>chattr</code>, <code>kill</code> or <code>passwd</code> all sharing one modification time on <code>2024-01-15</code></li><li><code>/etc/sudoers.d/99-ninel-root</code>, <code>/var/tmp/updates-20260202</code>, <code>/var/tmp/.ladyg0g0</code></li><li><code>/etc/initramfs-tools/hooks/zz-system-service</code>. Remove it and rebuild the initramfs before the next boot</li><li><code>myservices.service</code>, <code>systemd-resolved-cache.service</code>, <code>/usr/bin/ssshd</code></li><li>Shell history with no <code>curl</code> or <code>wget</code> lines at all</li></ul><h2 id=iocs>IOCs</h2><pre tabindex=0><code>91.92.47[.]220             hidden by the rootkit; Ciocolata C2 tcp/222, stolen passwords tcp/1010 (both known)
+45.10.20[.]53              tcp/8000, tcp/1419 spreader reports; tcp/1337, tcp/42 victim report
+pool.pearlhash[.]xyz:9000  public pool
+prl1psmlfj2egux4cavxglq3l32cxg08lfw9vvnf9z4jnnfarf6xr3w6qrg6he4  wallet
+
+512a4dc1aa0ef04a44985e7072cc965088cabd7a041e4b53a1b5004551e19de0  libnss_ninel.so.2
+3f7953fd33483fe196e4d0c2f046849e758ad5e292851d01de5e741592a3263e  trojan chattr
+79827cd008c3158399ffda92e85bbbf2c5d79cf17ffc8496ffdce05f20df08a3  trojan kill
+d8e8219d4a323845628f86a629f8aaece56cf04b201e2f283af323ec2621216c  trojan passwd
+8a58e6b4e8c24a8c9301bb955e49690709b9246985fad04a6c9254e52fef01c1  trojan rm
+f64dc6d48d17246d8e369eb9761f7c6bbe4dfaf12d70118d2e2f6db721a812e3  PAM installer
+0da293329bce1d224087365a24b85f4f83e8bde59cd7c23474f4b4ddaa4f15d2  pam_master.so
+f3effd0e5de2d3b67c8a1f76a4f184cfdf575d2a5c44d1dde2021a898aba4a3a  processhider
+08382f74d5dfc8e6e88ab35fc7daabff5d211da55b4b6458db0cbfce9fce1f50  Go helper
+1823ed5c5dbad9919ef63a8ec20415d4a5b52abcc901ee846a48097c028d47d2  Ciocolata executor
+2c53dbd4395608b48f5d400e244855d829675e4a3bd279074195533068ee2579  XMRig
+c3a3ec4f1191427c05f019670ba26812cb6ab432008c4a4f917831240a3ab05c  WildRig Multi (legitimate miner, abused)
+136ac546cbee4eed8a630cbc577d1eaccbf2330c17645de178dcd99c4a8c3e07  GPU miner dropper
+849c393107fa863e3575c627330465010233ecabb29c73f67703f0c4bd2ca421  41 MB build, truncated
+eec06a125d13c499e33b8cc0c5a07c27b252403ef7980c4f8821efa2cb3f85c2  41 MB build, truncated
+</code></pre><h2 id=detection>Detection</h2><p>The trojan tools are UPX-packed inside the kit, so their rules match the unpacked files or memory. The last rule matches the packed kit as delivered, because the rootkit is stored inside it uncompressed.</p><pre tabindex=0><code class=language-yara data-lang=yara>rule Diicot_PAM_Master_Backdoor
+{
+    strings:
+        $salt = &#34;$6$cONA0kbmpUGiT1Vt$&#34; ascii
+        $pm   = &#34;/etc/.pm&#34; ascii
+        $unix = &#34;pam_unix.so&#34; ascii
+        $rep  = &#34;REPLACE&#34; ascii fullword
+        $pmf  = &#34;pmf&#34; ascii fullword
+        $auth = &#34;pam_sm_authenticate&#34; ascii
+    condition:
+        uint32(0) == 0x464c457f and filesize &lt; 200KB and
+        ($salt or ($pm and $auth and $rep and ($pmf or $unix)))
+}
+
+rule Diicot_PAM_Installer
+{
+    strings:
+        $f1 = &#34;--fifnmsdifnsd&#34; ascii
+        $r1 = &#34;[-] ruleaza ca root&#34; ascii
+        $r2 = &#34;FALLBACK din .so&#34; ascii
+        $r3 = &#34;PAM stack HANG&#34; ascii
+        $p1 = &#34;__nonexistent_user_pm__&#34; ascii
+        $p2 = &#34;pam-auth-update --enable pam_master&#34; ascii
+        $p3 = &#34;authselect select custom/pam_master&#34; ascii
+        $p4 = &#34;.pm-bak&#34; ascii
+    condition:
+        uint32(0) == 0x464c457f and filesize &lt; 2MB and ($f1 or 3 of them)
+}
+
+rule Diicot_NSS_Ninel
+{
+    strings:
+        $n1 = &#34;_nss_ninel_getpwnam_r&#34; ascii
+        $n2 = &#34;_nss_ninel_getspnam_r&#34; ascii
+        $n3 = &#34;_nss_ninel_initgroups_dyn&#34; ascii
+        $g  = &#34;,,,ninel&#34; ascii
+    condition:
+        uint32(0) == 0x464c457f and filesize &lt; 200KB and 2 of them
+}
+
+rule Diicot_Processhider_Rootkit
+{
+    strings:
+        $e1 = &#34;MARINICA_BISCUITE&#34; ascii
+        $e2 = &#34;LANG_OVERRIDE____&#34; ascii
+        $ip = &#34;DC2F5C5B&#34; ascii fullword
+        $d1 = &#34;/tmp/processhider_debug.log&#34; ascii
+        $d2 = &#34;/var/tmp/.ladyg0g0/.pr1nc35&#34; ascii
+        $d3 = &#34;/usr/local/lib/libnss_cache.so&#34; ascii
+        $d4 = &#34;/var/tmp/updates-20260202&#34; ascii
+        $d5 = &#34;/etc/sudoers.d/99-ninel-root&#34; ascii
+        $h1 = &#34;real_getdents64_fn&#34; ascii
+        $h2 = &#34;restore_ninel_artifacts&#34; ascii
+        $h3 = &#34;open_fake_loadavg&#34; ascii
+    condition:
+        uint32(0) == 0x464c457f and filesize &lt; 2MB and
+        (($e1 and $e2) or ($ip and 2 of ($d*)) or 2 of ($h*) or (1 of ($e*) and 3 of ($d*)))
+}
+
+rule Diicot_Trojan_Coreutils
+{
+    strings:
+        $u1 = &#34;Usage: chattr [-RVf]&#34; ascii
+        $u2 = &#34;rm (GNU coreutils)&#34; ascii
+        $u3 = &#34;Usage: kill [-SIG] PID...&#34; ascii
+        $p1 = &#34;/usr/libexec/.chatattr&#34; ascii
+        $p2 = &#34;/var/tmp/.ladyg0g0&#34; ascii
+        $p3 = &#34;/etc/.pm&#34; ascii
+        $p4 = &#34;/tmp/.fontconfig/.fc-cache&#34; ascii
+        $p5 = &#34;/var/spool/.dpkg-state.log&#34; ascii
+        $p6 = &#34;/usr/local/lib/libnss_cache.so&#34; ascii
+        $m1 = &#34;MARINICA_BISCUITE=&#34; ascii
+        $m2 = &#34;__WATCHDOG_MONITOR__=&#34; ascii
+    condition:
+        uint32(0) == 0x464c457f and filesize &lt; 1MB and 1 of ($u*) and
+        (2 of ($p*) or 1 of ($m*))
+}
+
+rule Diicot_Trojan_Passwd
+{
+    strings:
+        $q  = &#34;/pass?pass=%s&#34; ascii
+        $ua = &#34;User-Agent: curl/7.68.0&#34; ascii
+        $id = &#34;pollo&#34; ascii fullword
+        $u1 = &#34;Usage: passwd [options] [LOGIN]&#34; ascii
+        $u2 = &#34;chpasswd from shadow&#34; ascii
+        $py = &#34;crypt.mksalt(crypt.METHOD_SHA512)&#34; ascii
+        $ip = { BF DC 2F 5C 5B }          // mov edi, 0x5b5c2fdc (91.92.47[.]220)
+    condition:
+        uint32(0) == 0x464c457f and filesize &lt; 1MB and $q and
+        (($ua and 1 of ($u*)) or $ip or ($id and $py))
+}
+
+rule Diicot_GPU_Miner_Dropper
+{
+    strings:
+        $w = &#34;prl1psmlfj2egux4cavxglq3l32cxg08lfw9vvnf9z4jnnfarf6xr3w6qrg6he4&#34; ascii
+    condition:
+        $w
+}
+
+rule Diicot_ElPatrono_Key
+{
+    strings:
+        $k = &#34;AAAAB3NzaC1yc2EAAAABJQAAAQEAoBjnno5GBoIuIYIhrJsQxF6OPHtAbOUIEFB+gdfb1tUTjs+f9zCMGkmNmH45fYVukw6IwmhTZ&#34; ascii
+        $c = &#34;ElPatrono1337&#34; ascii
+    condition:
+        $k or $c
+}
+</code></pre><h2 id=not-found>Not found</h2><p>The complete 86.8 MB file, the second 45 MB blob, and the crew&rsquo;s second-stage script <code>black3</code>, whose server no longer answers.</p></div><p class=back><a href=/posts/>← all posts</a></p></article></main><footer class=site><span>CC BY 4.0</span><span>IOCs defanged</span><a href=https://github.com/ChrisSewell>github</a></footer></body></html>
