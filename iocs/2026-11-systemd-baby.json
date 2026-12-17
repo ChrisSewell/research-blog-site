@@ -1,0 +1,114 @@
+{
+  "post": "https://research.devwr.com/posts/2026-11-systemd-baby/",
+  "title": "systemd-baby: 180 places to come back from",
+  "date": "2026-11-17",
+  "note": "Values are defanged: [.] for dots in hosts and IPs, hxxp for http. Refang before use.",
+  "license": "CC BY 4.0",
+  "indicators": [
+    {
+      "type": "sha256",
+      "value": "1536a8c4d78976a3cbea4fbc2a9012418a4708b6d421737ea7f3ea71578a3f9b",
+      "context": "sha256 (armv7l)"
+    },
+    {
+      "type": "sha256",
+      "value": "dcdfb5866c594ee0f92149fed4efcc2b243bf4da1f747a3b2e0b680fdd483df8",
+      "context": "sha256 (related x86-64)"
+    },
+    {
+      "type": "ip",
+      "value": "77.239.124[.]172",
+      "context": "Payload host"
+    },
+    {
+      "type": "url",
+      "value": "hxxp://77.239.124[.]172/bins/armv7l/systemd-baby",
+      "context": "URLs"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/usr/local/bin/systemd-baby",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/usr/local/bin/watchdog-baby",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/etc/systemd/system-generators/systemd-baby-gen",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/etc/pam.d/*",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "pam_exec.so",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "*/99-baby*",
+      "context": "Files"
+    },
+    {
+      "type": "string",
+      "value": "MIRAI-CNC/1.0",
+      "context": "Strings"
+    },
+    {
+      "type": "string",
+      "value": "ORCH_AGENT_ID",
+      "context": "Strings"
+    },
+    {
+      "type": "string",
+      "value": "op-cascade-2024",
+      "context": "Strings"
+    },
+    {
+      "type": "string",
+      "value": ".baby_update",
+      "context": "Strings"
+    },
+    {
+      "type": "string",
+      "value": "/dev/shm/.nswarm",
+      "context": "Strings"
+    },
+    {
+      "type": "string",
+      "value": "com.network.dispatch",
+      "context": "Strings"
+    },
+    {
+      "type": "domain",
+      "value": "beacon.systemd-notify-service[.]co",
+      "context": "Decoy domains"
+    },
+    {
+      "type": "domain",
+      "value": "mgmt-panel.serverstats-daemon[.]com",
+      "context": "Decoy domains"
+    },
+    {
+      "type": "domain",
+      "value": "cdn-edge-updates.hostcloud-eu[.]net",
+      "context": "Decoy domains"
+    },
+    {
+      "type": "domain",
+      "value": "api-relay-3.metrics-collector[.]io",
+      "context": "Decoy domains"
+    },
+    {
+      "type": "domain",
+      "value": "sync.softwaremirror.workers[.]dev",
+      "context": "Decoy domains"
+    }
+  ]
+}

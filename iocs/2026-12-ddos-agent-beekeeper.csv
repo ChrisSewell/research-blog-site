@@ -1,0 +1,14 @@
+type,value,context,post
+sha256,bed3d922ac28ab9510ce15ee0ad61b1d0bc88dd672c83655641c3408d20d8f66,Agent,https://research.devwr.com/posts/2026-12-ddos-agent-beekeeper/
+sha256,dda9643a4c221c38ebd2cb3ca8d9e9c446e9c98e4361ff3358efb8c6a5341386,Agent,https://research.devwr.com/posts/2026-12-ddos-agent-beekeeper/
+sha256,d7f776b6b70bc27b4b0756c00c1bc0b0a4f367b1fa4b9d5a40e7cff1503b54a8,Per-victim script,https://research.devwr.com/posts/2026-12-ddos-agent-beekeeper/
+sha256,90c9a407671a2385148fdfd43eebb1b9544788d91fea80eec1190792b35456fd,Per-victim script,https://research.devwr.com/posts/2026-12-ddos-agent-beekeeper/
+sha256,4e602fafcf278d86c902741f6f18c51e3cb7309f12e0615ed493904ab1486505,Beekeeper stage-1,https://research.devwr.com/posts/2026-12-ddos-agent-beekeeper/
+sha256,600dfe64997ff99e9217cceea691a6297ca17268e152fa8e15b52637a2ee4d49,Beekeeper stage-1,https://research.devwr.com/posts/2026-12-ddos-agent-beekeeper/
+sha256,1517ce40463359b9c9503b5aa58c45821a0fcd047e19eb5a38e794d8d4444b1f,XMRig build,https://research.devwr.com/posts/2026-12-ddos-agent-beekeeper/
+ip,45.198.224[.]130,Agent server,https://research.devwr.com/posts/2026-12-ddos-agent-beekeeper/
+ip,45.198.224[.]189:8090,Agent server,https://research.devwr.com/posts/2026-12-ddos-agent-beekeeper/
+ip,193.25.217[.]89,Agent server,https://research.devwr.com/posts/2026-12-ddos-agent-beekeeper/
+ip,93.115.172[.]195:18443,Beekeeper server,https://research.devwr.com/posts/2026-12-ddos-agent-beekeeper/
+ip,45.32.65[.]138:3333,Pool,https://research.devwr.com/posts/2026-12-ddos-agent-beekeeper/
+wallet-xmr,87ganx8p383fkVKWU9vuckX9bFHixueWbMWzVfYftFRDRNHkNazVE737kDqW24FxiD2oPbsFj3amvBJFU2UHUc7QME3Paun,Wallet,https://research.devwr.com/posts/2026-12-ddos-agent-beekeeper/

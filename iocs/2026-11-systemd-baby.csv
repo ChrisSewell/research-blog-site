@@ -1,0 +1,22 @@
+type,value,context,post
+sha256,1536a8c4d78976a3cbea4fbc2a9012418a4708b6d421737ea7f3ea71578a3f9b,sha256 (armv7l),https://research.devwr.com/posts/2026-11-systemd-baby/
+sha256,dcdfb5866c594ee0f92149fed4efcc2b243bf4da1f747a3b2e0b680fdd483df8,sha256 (related x86-64),https://research.devwr.com/posts/2026-11-systemd-baby/
+ip,77.239.124[.]172,Payload host,https://research.devwr.com/posts/2026-11-systemd-baby/
+url,hxxp://77.239.124[.]172/bins/armv7l/systemd-baby,URLs,https://research.devwr.com/posts/2026-11-systemd-baby/
+host-artifact,/usr/local/bin/systemd-baby,Files,https://research.devwr.com/posts/2026-11-systemd-baby/
+host-artifact,/usr/local/bin/watchdog-baby,Files,https://research.devwr.com/posts/2026-11-systemd-baby/
+host-artifact,/etc/systemd/system-generators/systemd-baby-gen,Files,https://research.devwr.com/posts/2026-11-systemd-baby/
+host-artifact,/etc/pam.d/*,Files,https://research.devwr.com/posts/2026-11-systemd-baby/
+host-artifact,pam_exec.so,Files,https://research.devwr.com/posts/2026-11-systemd-baby/
+host-artifact,*/99-baby*,Files,https://research.devwr.com/posts/2026-11-systemd-baby/
+string,MIRAI-CNC/1.0,Strings,https://research.devwr.com/posts/2026-11-systemd-baby/
+string,ORCH_AGENT_ID,Strings,https://research.devwr.com/posts/2026-11-systemd-baby/
+string,op-cascade-2024,Strings,https://research.devwr.com/posts/2026-11-systemd-baby/
+string,.baby_update,Strings,https://research.devwr.com/posts/2026-11-systemd-baby/
+string,/dev/shm/.nswarm,Strings,https://research.devwr.com/posts/2026-11-systemd-baby/
+string,com.network.dispatch,Strings,https://research.devwr.com/posts/2026-11-systemd-baby/
+domain,beacon.systemd-notify-service[.]co,Decoy domains,https://research.devwr.com/posts/2026-11-systemd-baby/
+domain,mgmt-panel.serverstats-daemon[.]com,Decoy domains,https://research.devwr.com/posts/2026-11-systemd-baby/
+domain,cdn-edge-updates.hostcloud-eu[.]net,Decoy domains,https://research.devwr.com/posts/2026-11-systemd-baby/
+domain,api-relay-3.metrics-collector[.]io,Decoy domains,https://research.devwr.com/posts/2026-11-systemd-baby/
+domain,sync.softwaremirror.workers[.]dev,Decoy domains,https://research.devwr.com/posts/2026-11-systemd-baby/

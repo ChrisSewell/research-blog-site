@@ -1,0 +1,27 @@
+type,value,context,post
+sha256,5f7494996239fa4768a89f61b6d3cf710b75fb458c099b6c71d7fb7174c09220,"superior.arm7, debug build",https://research.devwr.com/posts/2026-11-superior-debug-build/
+sha256,f1cd80c989a6c9fc872978c8f2ecf6ed42788a6144e4936f2e2088e3bd77c03a,"superior.arm7, static-pie",https://research.devwr.com/posts/2026-11-superior-debug-build/
+sha256,f506dc7d3b0e70329979385d841289003d4f51cb108104ac221d2b36997931a5,"s, GEN v7",https://research.devwr.com/posts/2026-11-superior-debug-build/
+sha256,5c9997e23cb38e41d3cb9945ea1f41108275c75c7c1f82004d527038c55b63f7,s (New),https://research.devwr.com/posts/2026-11-superior-debug-build/
+sha256,c4785aeb2d863ba0f118300737dc3b8d255b79ec4efee29d990b6f6fba70f161,s (New),https://research.devwr.com/posts/2026-11-superior-debug-build/
+sha256,35cc7669054ba9ee656dc0fb852cad31d856e4bc95a5cf88e4bb58f64129e30f,s,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,/tmp/.bot_lock,"Host, from the lab runs (New)",https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,/tmp/.hydra_dark,"Host, from the lab runs (New)",https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,/tmp/.swarm_peers,"Host, from the lab runs (New)",https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,/tmp/.superior_tmp/.x<N>,"Host, from the lab runs (New)",https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,@reboot /usr/local/bin/<16 random chars> &,"Host, from the lab runs (New)",https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,.superior.<arch>,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,.superior_tmp,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,/etc/init.d/superior,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,/data/local/tmp/.sys,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,/data/local/tmp/.adbport,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,/data/adb/.swarm_peers,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,/data/adb/modules/media_svc/,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,/data/adb/service.d/adbd_tcp.sh,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,/system/etc/init.d/02adbd_tcp,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,SUPERIOR_INSTANCE_GEN,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,SUPERIOR_SUPERVISED,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,SUPERIOR_NO_MESH,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,SUPERIOR_NOSQUAT,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,SUPERIOR_NOCNCFIND,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/
+host-artifact,# superior-persist begin/end,Host,https://research.devwr.com/posts/2026-11-superior-debug-build/

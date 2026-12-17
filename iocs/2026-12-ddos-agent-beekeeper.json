@@ -1,0 +1,74 @@
+{
+  "post": "https://research.devwr.com/posts/2026-12-ddos-agent-beekeeper/",
+  "title": "A DDoS agent built per victim, and a miner that shares its loader",
+  "date": "2026-12-10",
+  "note": "Values are defanged: [.] for dots in hosts and IPs, hxxp for http. Refang before use.",
+  "license": "CC BY 4.0",
+  "indicators": [
+    {
+      "type": "sha256",
+      "value": "bed3d922ac28ab9510ce15ee0ad61b1d0bc88dd672c83655641c3408d20d8f66",
+      "context": "Agent"
+    },
+    {
+      "type": "sha256",
+      "value": "dda9643a4c221c38ebd2cb3ca8d9e9c446e9c98e4361ff3358efb8c6a5341386",
+      "context": "Agent"
+    },
+    {
+      "type": "sha256",
+      "value": "d7f776b6b70bc27b4b0756c00c1bc0b0a4f367b1fa4b9d5a40e7cff1503b54a8",
+      "context": "Per-victim script"
+    },
+    {
+      "type": "sha256",
+      "value": "90c9a407671a2385148fdfd43eebb1b9544788d91fea80eec1190792b35456fd",
+      "context": "Per-victim script"
+    },
+    {
+      "type": "sha256",
+      "value": "4e602fafcf278d86c902741f6f18c51e3cb7309f12e0615ed493904ab1486505",
+      "context": "Beekeeper stage-1"
+    },
+    {
+      "type": "sha256",
+      "value": "600dfe64997ff99e9217cceea691a6297ca17268e152fa8e15b52637a2ee4d49",
+      "context": "Beekeeper stage-1"
+    },
+    {
+      "type": "sha256",
+      "value": "1517ce40463359b9c9503b5aa58c45821a0fcd047e19eb5a38e794d8d4444b1f",
+      "context": "XMRig build"
+    },
+    {
+      "type": "ip",
+      "value": "45.198.224[.]130",
+      "context": "Agent server"
+    },
+    {
+      "type": "ip",
+      "value": "45.198.224[.]189:8090",
+      "context": "Agent server"
+    },
+    {
+      "type": "ip",
+      "value": "193.25.217[.]89",
+      "context": "Agent server"
+    },
+    {
+      "type": "ip",
+      "value": "93.115.172[.]195:18443",
+      "context": "Beekeeper server"
+    },
+    {
+      "type": "ip",
+      "value": "45.32.65[.]138:3333",
+      "context": "Pool"
+    },
+    {
+      "type": "wallet-xmr",
+      "value": "87ganx8p383fkVKWU9vuckX9bFHixueWbMWzVfYftFRDRNHkNazVE737kDqW24FxiD2oPbsFj3amvBJFU2UHUc7QME3Paun",
+      "context": "Wallet"
+    }
+  ]
+}

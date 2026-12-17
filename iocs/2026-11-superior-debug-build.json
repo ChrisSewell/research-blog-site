@@ -1,0 +1,139 @@
+{
+  "post": "https://research.devwr.com/posts/2026-11-superior-debug-build/",
+  "title": "superior: a build that kept its debug info",
+  "date": "2026-11-17",
+  "note": "Values are defanged: [.] for dots in hosts and IPs, hxxp for http. Refang before use.",
+  "license": "CC BY 4.0",
+  "indicators": [
+    {
+      "type": "sha256",
+      "value": "5f7494996239fa4768a89f61b6d3cf710b75fb458c099b6c71d7fb7174c09220",
+      "context": "superior.arm7, debug build"
+    },
+    {
+      "type": "sha256",
+      "value": "f1cd80c989a6c9fc872978c8f2ecf6ed42788a6144e4936f2e2088e3bd77c03a",
+      "context": "superior.arm7, static-pie"
+    },
+    {
+      "type": "sha256",
+      "value": "f506dc7d3b0e70329979385d841289003d4f51cb108104ac221d2b36997931a5",
+      "context": "s, GEN v7"
+    },
+    {
+      "type": "sha256",
+      "value": "5c9997e23cb38e41d3cb9945ea1f41108275c75c7c1f82004d527038c55b63f7",
+      "context": "s (New)"
+    },
+    {
+      "type": "sha256",
+      "value": "c4785aeb2d863ba0f118300737dc3b8d255b79ec4efee29d990b6f6fba70f161",
+      "context": "s (New)"
+    },
+    {
+      "type": "sha256",
+      "value": "35cc7669054ba9ee656dc0fb852cad31d856e4bc95a5cf88e4bb58f64129e30f",
+      "context": "s"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/tmp/.bot_lock",
+      "context": "Host, from the lab runs (New)"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/tmp/.hydra_dark",
+      "context": "Host, from the lab runs (New)"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/tmp/.swarm_peers",
+      "context": "Host, from the lab runs (New)"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/tmp/.superior_tmp/.x<N>",
+      "context": "Host, from the lab runs (New)"
+    },
+    {
+      "type": "host-artifact",
+      "value": "@reboot /usr/local/bin/<16 random chars> &",
+      "context": "Host, from the lab runs (New)"
+    },
+    {
+      "type": "host-artifact",
+      "value": ".superior.<arch>",
+      "context": "Host"
+    },
+    {
+      "type": "host-artifact",
+      "value": ".superior_tmp",
+      "context": "Host"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/etc/init.d/superior",
+      "context": "Host"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/data/local/tmp/.sys",
+      "context": "Host"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/data/local/tmp/.adbport",
+      "context": "Host"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/data/adb/.swarm_peers",
+      "context": "Host"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/data/adb/modules/media_svc/",
+      "context": "Host"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/data/adb/service.d/adbd_tcp.sh",
+      "context": "Host"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/system/etc/init.d/02adbd_tcp",
+      "context": "Host"
+    },
+    {
+      "type": "host-artifact",
+      "value": "SUPERIOR_INSTANCE_GEN",
+      "context": "Host"
+    },
+    {
+      "type": "host-artifact",
+      "value": "SUPERIOR_SUPERVISED",
+      "context": "Host"
+    },
+    {
+      "type": "host-artifact",
+      "value": "SUPERIOR_NO_MESH",
+      "context": "Host"
+    },
+    {
+      "type": "host-artifact",
+      "value": "SUPERIOR_NOSQUAT",
+      "context": "Host"
+    },
+    {
+      "type": "host-artifact",
+      "value": "SUPERIOR_NOCNCFIND",
+      "context": "Host"
+    },
+    {
+      "type": "host-artifact",
+      "value": "# superior-persist begin/end",
+      "context": "Host"
+    }
+  ]
+}

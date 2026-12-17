@@ -1,0 +1,109 @@
+{
+  "post": "https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/",
+  "title": "ENI: a probe that asks an ENS domain whether the internet is real, then a Zig-built ARM bot",
+  "date": "2026-11-30",
+  "note": "Values are defanged: [.] for dots in hosts and IPs, hxxp for http. Refang before use.",
+  "license": "CC BY 4.0",
+  "indicators": [
+    {
+      "type": "sha256",
+      "value": "bc4144c61848a34ea2714fe6d11efea07e9676207f0a374e53e7bafba0b37a48",
+      "context": "sha256 (probe) / MalwareBazaar since 28 Nov"
+    },
+    {
+      "type": "sha256",
+      "value": "e63d32662bff5bf2c11c5ebdf9eb05bbcaa773d2960b8851c9522ed37285f5c8",
+      "context": "sha256 (bot) / MalwareBazaar since 29 Nov"
+    },
+    {
+      "type": "ip",
+      "value": "77.239.124[.]16:8080",
+      "context": "C2 / ThreatFox since 28 Nov"
+    },
+    {
+      "type": "ip",
+      "value": "77.239.124[.]16:80",
+      "context": "C2 / ThreatFox since 28 Nov"
+    },
+    {
+      "type": "ip",
+      "value": "77.239.124[.]16",
+      "context": "Loader"
+    },
+    {
+      "type": "ip",
+      "value": "156.230.182[.]11",
+      "context": "Loader"
+    },
+    {
+      "type": "domain",
+      "value": "sykxz.eth[.]limo",
+      "context": "Probe domain / New"
+    },
+    {
+      "type": "string",
+      "value": "PROBE_REAL",
+      "context": "Strings"
+    },
+    {
+      "type": "string",
+      "value": "PROBE_FAKE",
+      "context": "Strings"
+    },
+    {
+      "type": "string",
+      "value": "eni-cnc-v1",
+      "context": "Strings"
+    },
+    {
+      "type": "string",
+      "value": "ENI_DNS",
+      "context": "Strings"
+    },
+    {
+      "type": "string",
+      "value": "eni1:",
+      "context": "Strings"
+    },
+    {
+      "type": "string",
+      "value": ".eni_p",
+      "context": "Strings"
+    },
+    {
+      "type": "string",
+      "value": "__VE:",
+      "context": "Strings"
+    },
+    {
+      "type": "string",
+      "value": "__BOT:",
+      "context": "Strings"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/usr/bin/.systemd-resolve",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/etc/systemd/system/systemd-resolve.service",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "/etc/cron.d/.systemd-resolve",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "~/.config/autostart/systemd-resolve.desktop",
+      "context": "Files"
+    },
+    {
+      "type": "ip",
+      "value": "77.239.124[.]0/24",
+      "context": "has come up in earlier posts here."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+type,value,context,post
+sha256,bc4144c61848a34ea2714fe6d11efea07e9676207f0a374e53e7bafba0b37a48,sha256 (probe) / MalwareBazaar since 28 Nov,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+sha256,e63d32662bff5bf2c11c5ebdf9eb05bbcaa773d2960b8851c9522ed37285f5c8,sha256 (bot) / MalwareBazaar since 29 Nov,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+ip,77.239.124[.]16:8080,C2 / ThreatFox since 28 Nov,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+ip,77.239.124[.]16:80,C2 / ThreatFox since 28 Nov,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+ip,77.239.124[.]16,Loader,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+ip,156.230.182[.]11,Loader,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+domain,sykxz.eth[.]limo,Probe domain / New,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+string,PROBE_REAL,Strings,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+string,PROBE_FAKE,Strings,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+string,eni-cnc-v1,Strings,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+string,ENI_DNS,Strings,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+string,eni1:,Strings,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+string,.eni_p,Strings,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+string,__VE:,Strings,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+string,__BOT:,Strings,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+host-artifact,/usr/bin/.systemd-resolve,Files,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+host-artifact,/etc/systemd/system/systemd-resolve.service,Files,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+host-artifact,/etc/cron.d/.systemd-resolve,Files,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+host-artifact,~/.config/autostart/systemd-resolve.desktop,Files,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/
+ip,77.239.124[.]0/24,has come up in earlier posts here.,https://research.devwr.com/posts/2026-11-eni-probe-zig-bot/

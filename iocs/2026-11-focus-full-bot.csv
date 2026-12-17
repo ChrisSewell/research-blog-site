@@ -1,0 +1,8 @@
+type,value,context,post
+ip,169.128.70[.]53,"C2 tcp/7002, payloads tcp/8000",https://research.devwr.com/posts/2026-11-focus-full-bot/
+url,hxxp://169.128.70[.]53:8000/bot_armv7l_c,,https://research.devwr.com/posts/2026-11-focus-full-bot/
+url,hxxp://169.128.70[.]53:8000/bot_x86_64_c,,https://research.devwr.com/posts/2026-11-focus-full-bot/
+sha256,264fa37f61f8bcd1110ca64ef55a2ad58c83024bf58b7f40ec7c0d21897ab42b,armv7 v1,https://research.devwr.com/posts/2026-11-focus-full-bot/
+sha256,034f9c7105448f79fd3b7ff8f9ccef6513793170a316d9370100510514c6e9b1,armv7 v2,https://research.devwr.com/posts/2026-11-focus-full-bot/
+sha256,2b9ff957accb416c7e02242beec810c49e0374c665e8ff313d220551ca49803b,x86_64 v1,https://research.devwr.com/posts/2026-11-focus-full-bot/
+sha256,e730b5c87978f67e0b5aee81d867834b079f3bf5bc90991ea84df9d1a3088ba0,x86_64 v2,https://research.devwr.com/posts/2026-11-focus-full-bot/

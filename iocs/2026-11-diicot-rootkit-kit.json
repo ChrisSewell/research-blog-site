@@ -1,0 +1,124 @@
+{
+  "post": "https://research.devwr.com/posts/2026-11-diicot-rootkit-kit/",
+  "title": "Diicot's 86 MB kit: a PAM master password, a ghost account and a rootkit that hides one IP",
+  "date": "2026-11-22",
+  "note": "Values are defanged: [.] for dots in hosts and IPs, hxxp for http. Refang before use.",
+  "license": "CC BY 4.0",
+  "indicators": [
+    {
+      "type": "ip",
+      "value": "91.92.47[.]220",
+      "context": "hidden by the rootkit; Ciocolata C2 tcp/222, stolen passwords tcp/1010 (both known)"
+    },
+    {
+      "type": "ip",
+      "value": "45.10.20[.]53",
+      "context": "tcp/8000, tcp/1419 spreader reports; tcp/1337, tcp/42 victim report"
+    },
+    {
+      "type": "domain",
+      "value": "pool.pearlhash[.]xyz:9000",
+      "context": "public pool"
+    },
+    {
+      "type": "wallet",
+      "value": "prl1psmlfj2egux4cavxglq3l32cxg08lfw9vvnf9z4jnnfarf6xr3w6qrg6he4",
+      "context": "wallet"
+    },
+    {
+      "type": "wallet",
+      "value": "prl1prvpqxuryz0u4yqrgqq9l9y0eg45sjy406lhnyeq2gxcffmwtdpuqd207u4",
+      "context": "wallet"
+    },
+    {
+      "type": "sha256",
+      "value": "512a4dc1aa0ef04a44985e7072cc965088cabd7a041e4b53a1b5004551e19de0",
+      "context": "libnss_ninel.so.2"
+    },
+    {
+      "type": "sha256",
+      "value": "3f7953fd33483fe196e4d0c2f046849e758ad5e292851d01de5e741592a3263e",
+      "context": "trojan chattr"
+    },
+    {
+      "type": "sha256",
+      "value": "79827cd008c3158399ffda92e85bbbf2c5d79cf17ffc8496ffdce05f20df08a3",
+      "context": "trojan kill"
+    },
+    {
+      "type": "sha256",
+      "value": "d8e8219d4a323845628f86a629f8aaece56cf04b201e2f283af323ec2621216c",
+      "context": "trojan passwd"
+    },
+    {
+      "type": "sha256",
+      "value": "8a58e6b4e8c24a8c9301bb955e49690709b9246985fad04a6c9254e52fef01c1",
+      "context": "trojan rm"
+    },
+    {
+      "type": "sha256",
+      "value": "f64dc6d48d17246d8e369eb9761f7c6bbe4dfaf12d70118d2e2f6db721a812e3",
+      "context": "PAM installer"
+    },
+    {
+      "type": "sha256",
+      "value": "0da293329bce1d224087365a24b85f4f83e8bde59cd7c23474f4b4ddaa4f15d2",
+      "context": "pam_master.so"
+    },
+    {
+      "type": "sha256",
+      "value": "f3effd0e5de2d3b67c8a1f76a4f184cfdf575d2a5c44d1dde2021a898aba4a3a",
+      "context": "processhider"
+    },
+    {
+      "type": "sha256",
+      "value": "08382f74d5dfc8e6e88ab35fc7daabff5d211da55b4b6458db0cbfce9fce1f50",
+      "context": "Go helper"
+    },
+    {
+      "type": "sha256",
+      "value": "1823ed5c5dbad9919ef63a8ec20415d4a5b52abcc901ee846a48097c028d47d2",
+      "context": "Ciocolata executor"
+    },
+    {
+      "type": "sha256",
+      "value": "2c53dbd4395608b48f5d400e244855d829675e4a3bd279074195533068ee2579",
+      "context": "XMRig"
+    },
+    {
+      "type": "sha256",
+      "value": "c3a3ec4f1191427c05f019670ba26812cb6ab432008c4a4f917831240a3ab05c",
+      "context": "WildRig Multi (legitimate miner, abused)"
+    },
+    {
+      "type": "sha256",
+      "value": "136ac546cbee4eed8a630cbc577d1eaccbf2330c17645de178dcd99c4a8c3e07",
+      "context": "GPU miner dropper (spreader build)"
+    },
+    {
+      "type": "sha256",
+      "value": "bdb31cce298b2eb7434690340c9e6be0d2e20db634a61dec069b6a25a007c3e0",
+      "context": "GPU miner dropper (rootkit build)"
+    },
+    {
+      "type": "sha256",
+      "value": "1131fd89aae9e2673574c4460542f5436cf7303cd388dca55428cbd530fee34e",
+      "context": "XMRig (spreader build)"
+    },
+    {
+      "type": "sha256",
+      "value": "19a5eac5c20963cc7d0b96213521cba832cd5134ea646e4f4c7b52b704979e0f",
+      "context": "kit, 86.8 MB"
+    },
+    {
+      "type": "sha256",
+      "value": "6b9e912f408b96ac92b400e8c4f373626ff810085008a9eddba6957520bd9edf",
+      "context": "rootkit build, 41 MB"
+    },
+    {
+      "type": "sha256",
+      "value": "93077a9a0e0ccade17264f2ba27395d563a683b5f83abc17bb46d259b89e7bf8",
+      "context": "LAN spreader build, 45 MB"
+    }
+  ]
+}
