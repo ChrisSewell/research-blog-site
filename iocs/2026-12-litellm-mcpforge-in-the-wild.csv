@@ -1,0 +1,5 @@
+type,value,context,post
+ip,85.120.216[.]53:443,reverse-shell listener (C2),https://research.devwr.com/posts/2026-12-litellm-mcpforge-in-the-wild/
+ip,134.122.123[.]218,exploiting source,https://research.devwr.com/posts/2026-12-litellm-mcpforge-in-the-wild/
+sha256,005c73988a7d81df29670861125ecce843b159cf3654bc28ea598b7e042e728b,"body, stdio config",https://research.devwr.com/posts/2026-12-litellm-mcpforge-in-the-wild/
+sha256,143e53c2307b41b8a60baf0eefc351e9ea2b4913ad3f1a584bfacd399e65d6fc,"body, {""server"": ...} wrapper",https://research.devwr.com/posts/2026-12-litellm-mcpforge-in-the-wild/

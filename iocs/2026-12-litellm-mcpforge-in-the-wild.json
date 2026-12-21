@@ -1,0 +1,29 @@
+{
+  "post": "https://research.devwr.com/posts/2026-12-litellm-mcpforge-in-the-wild/",
+  "title": "LiteLLM CVE-2026-42271 in the wild: a reverse shell through the MCP test endpoint",
+  "date": "2026-12-21",
+  "note": "Values are defanged: [.] for dots in hosts and IPs, hxxp for http. Refang before use.",
+  "license": "CC BY 4.0",
+  "indicators": [
+    {
+      "type": "ip",
+      "value": "85.120.216[.]53:443",
+      "context": "reverse-shell listener (C2)"
+    },
+    {
+      "type": "ip",
+      "value": "134.122.123[.]218",
+      "context": "exploiting source"
+    },
+    {
+      "type": "sha256",
+      "value": "005c73988a7d81df29670861125ecce843b159cf3654bc28ea598b7e042e728b",
+      "context": "body, stdio config"
+    },
+    {
+      "type": "sha256",
+      "value": "143e53c2307b41b8a60baf0eefc351e9ea2b4913ad3f1a584bfacd399e65d6fc",
+      "context": "body, {\"server\": ...} wrapper"
+    }
+  ]
+}
