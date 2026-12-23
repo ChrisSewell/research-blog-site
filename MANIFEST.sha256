@@ -43,7 +43,7 @@ ca7746a0528566ec091a383164cd7a82a1de84f39b29717eb1cc37a9fe9623a3  ./posts/2026-1
 99aee84c22c25570e473440f05cd74660a068a88057cc540e942f5c77cf6ea46  ./posts/2026-11-systemd-baby/index.html
 9d1a9706b23d0fe77b4191767958f4c0b4928428af03b08f6ab0c97515c8bee1  ./posts/2026-12-ddos-agent-beekeeper/index.html
 b0e156a1f59644b88c27e0e2e20150ba3dad2372854e0a8df2f3a2da0b4bdf40  ./posts/2026-12-leaked-env-password/index.html
-5875edcec222b027b90fe111a7ec4e76a73e66bd661a0d1e94590d3fb7066e8c  ./posts/2026-12-litellm-mcpforge-in-the-wild/index.html
+cfe30bcc6fa9e3fb053b15fe0faf4ebeba1f429b894a20e74e403618ece4e83a  ./posts/2026-12-litellm-mcpforge-in-the-wild/index.html
 1ef867d14b7e9bf8b8a5fdd6d24b97fb1db00977e82ad352643ca6ecb1c6950d  ./posts/index.html
 fd89345af6aca5dab85f2aa6a830e270a362b1fa6b5f19607ddd773a081ed651  ./robots.txt
 12bf3548ab419e3b86e009f8321b9fedcc7d721f071c2a98db715680a6cc1b92  ./series/2345-stub/index.html
