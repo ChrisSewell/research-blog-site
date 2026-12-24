@@ -1,0 +1,145 @@
+type,value,context,post
+sha256,487fb9113d11a7fb17c9c44373ffa338536c4a8a414788525466f8933454bada,"build A, SyncHost.exe / CGSEC; on MalwareBazaar and VirusTotal",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,bb362a207561565280fefe0676185bd80e48b0ff6779af06d778fa96e4c2430b,"build B, SyncHost.exe / CGSEC; I added it to MalwareBazaar on 24 Dec",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,49ebde365694456a28c7d15611a24cafa284637d45c34b4b61d0aee1f333364f,"17 Dec build, SyncHost.exe / CGSEC",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,3915ffe2f8f9bf922b3c2932bc36567d3502eb3d4ea39c6227ebb178715e5647,"iisadmin.exe.exe build / ESET (as SHA-1), Beazley, Aliyev, Microsoft, Darktrace",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,88e93161d166a8ea801c68cb9e9539faf5965e76fd0520b179f3e20ce85641f6,11 Dec build (UPX) / CGSEC,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,ab6d56fbb84f2a0ec4907c4ce75c5d5d79181c5a4a5554e5054460f826818bf2,16 Nov build / CGSEC,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,af0dd4cca95985acfeea79f51fd864d0219041b6121edd1bb1216ac156fec18e,"22 Oct build, unpacked / CGSEC",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,f16c65dedf8f35e58716c488393555564f076a6407636b1d691dc6674b5f4446,22 Oct build (UPX) / CGSEC,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,db13c42b90de58e9e12a98d6fee80de1b41846d065f06791cd06e6def110dc30,9 Oct build / CGSEC,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,80bb5c47bdc7eb40988c0eb6aac8923b4681d868d304c1e3089a222358f21194,6 Oct build / CGSEC,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,1f92fe427af350448430980b497793cc5c5de9c0196142dc475251e6c14c6e2f,two more SyncHost.exe builds (17 and 16 Dec) / CGSEC's indicator file; outside the nine builds read here,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,a00f56f59e9cce16cbb2b1693f55286333cfa9e20ff76a41adddc0cfcf32748e,two more SyncHost.exe builds (17 and 16 Dec) / CGSEC's indicator file; outside the nine builds read here,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,140196d9132a30e2fede3a0238458e1d0197a2898c65ad4cc08dcd47a9e79ccd,PrintNotifyPotato carried by build A (public tool) / New,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,09146386e500d767b93fcef3fb2a1c636aa30333696f962989e67383794b97d7,"codex.exe, XenoRAT / Kinryū Labs; CGSEC",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,31e2935ceaf6df92846654b8b03012efe3dfb82e372c1b854ce9aa0fe0157930,payload hashes allowed by the 17 Dec build; not on MalwareBazaar / New,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,6acce1daa069ee8622c3435da37864011bf2758c57b1e57ee8c720001bf0805a,payload hashes allowed by the 17 Dec build; not on MalwareBazaar / New,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,af2a399e180fe015f6abc9825b1628257f817ed804ec8cdfc25d0a13b60339c8,payload hashes allowed by the 17 Dec build; not on MalwareBazaar / New,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,02c28d2dc4913434607a15947b93dc7c6185f7009f190bac8fc648e2d681fd41,"scanner, 13 Dec / ESET (as SHA-1), Beazley, Aliyev, Microsoft",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,31ded54b265bfca16fcf092de87066e39c57c492a80ad967b5d4cc21998c7ac3,"scanner, 14 Dec / Microsoft, Aliyev",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,4a8002080f0c045d774aabe960d858d1cb034ecd9a6d895d2c500d713be12e04,ransomware csrss.exe / CGSEC,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+domain,site.cliudbet[.]com,"check-in, POST /post.php, port 80 / CGSEC; also on ThreatFox",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+domain,ffokikll.cliudbet[.]com,"sys/abc.txt, /sys/sources.txt, /sys/SyncHost.exe, /sys/FileSync.exe, /sys/codex.exe / host and /sys/abc.txt: CGSEC; also on ThreatFox. /sys/sources.txt, /sys/SyncHost.exe and /sys/FileSync.exe: New. /",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+domain,au.cliudbet[.]com,"FTP, login 123/123: SyncHost.exe, FileSync.exe, ApplicationFrameHost.exe, codex.exe / host name CGSEC; role New; I added it to ThreatFox on 24 Dec",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+domain,server.cliudbet[.]com,XenoRAT callback / Kinryū Labs,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,64.118.150[.]60,XenoRAT callback / Kinryū Labs,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+domain,my.robifirex[.]com,"sys/SyncHost.exe, /sys/abc.txt / New; I added it to ThreatFox on 24 Dec",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+domain,site.vietnam852[.]com,"hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+domain,ftp.vietnam852[.]com,"hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+domain,i.vietnam852[.]com,"hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+domain,site.jiancai008[.]com,"hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+domain,i.jiancai008[.]com,"hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+domain,ftp.jiancai008[.]com,"hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+domain,x.tustx[.]cc,"hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+domain,x.trustx[.]cc,"hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+domain,i.zhzy999[.]net,"hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,62.84.182[.]254,"Addresses the operator's names pointed at. Nothing shows that the operator owns either machine, and both may be compromised servers; answered as Microsoft-IIS/10.0:",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,177.104.169[.]18,"possibly a compromised server: behind ffokikll. and site. on 17 Dec; before that the address behind the scanner's two reporting hosts / Microsoft, Darktrace, CGSEC",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,144.91.90[.]68,"Infected servers. The addresses that served /images/SyncHost.exe are victims, not operator infrastructure; for and that is an inference, and for nothing shows whether it is a victim or the operator's ",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,103.242.27[.]141,"Infected servers. The addresses that served /images/SyncHost.exe are victims, not operator infrastructure; for and that is an inference, and for nothing shows whether it is a victim or the operator's ",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,180.140.163[.]190,"Infected servers. The addresses that served /images/SyncHost.exe are victims, not operator infrastructure; for and that is an inference, and for nothing shows whether it is a victim or the operator's ",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,98.87.243[.]128,"infected server (victim), not operator infrastructure: served /images/SyncHost.exe on 24 Dec / New; on URLhaus since 24 Dec",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,54.80.35[.]151,"infected server (victim), not operator infrastructure: served /images/SyncHost.exe on 24 Dec / New; on URLhaus since 24 Dec",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,103.151.53[.]149,"infected server (victim), not operator infrastructure: served /images/SyncHost.exe from 18 Dec / URLhaus, through CGSEC",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,C:\Windows\Fonts\SyncHost.exe,Files,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,C:\Windows\Fonts\Microsoft\,Files,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,FileSync.exe,Files,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,ApplicationFrameHost.exe,Files,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,codex.exe,Files,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,run.txt,Files,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,_lst.tmp,Files,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,SyncHost.exe,Files,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,<IIS virtual directory>\images\SyncHost.exe,"Files, mirror",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,<IIS virtual directory>\images\abc.txt,"Files, mirror",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,sources.txt,"Files, lists",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,C:\Windows\System32,"Files, lists",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,C:\Windows\System32\inetsrv,"Files, lists",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,C:\Windows\Temp,"Files, lists",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,pubip.txt,"Files in C:\Windows\Temp, from the delivery commands",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,sources.txt,"Files in C:\Windows\Temp, from the delivery commands",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,ftp.txt,"Files in C:\Windows\Temp, from the delivery commands",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,_dl.tmp,"Files in C:\Windows\Temp, from the delivery commands",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,dl_err.txt,"Files in C:\Windows\Temp, from the delivery commands",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,ftpdl.txt,"Files in C:\Windows\Temp, from the installer",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,PNP_<number>.exe,"Files in C:\Windows\Temp, from the installer",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+host-artifact,kill.txt,"Files in C:\Windows\Temp, from the installer",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,%ProgramData%\Microsoft.NET\Framework\v3.5,Other install folders,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,%ProgramData%\Microsoft.NET,Other install folders,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,C:\Windows\Temp\Microsoft.NET,Other install folders,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,%TEMP%\MicrosoftEdgeUpdate,Other install folders,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,%ProgramData%\MicrosoftEdgeUpdate,Other install folders,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,C:\Users\Public\MicrosoftEdgeUpdate,Other install folders,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,\Microsoft\Windows\.NET Framework\.NET Framework NGEN v3.5.30729.5420 Boot,Tasks,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,… 5420 <payload>,Tasks,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,… 5420 <payload> Boot,Tasks,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,MicrosoftEdgeUpdateTaskMachineCore,Tasks,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,… 5420 HourlyUpdate,"Tasks, older builds",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,C:\ProgramData\Microsoft\Windows\upd\down.exe,"Tasks, older builds",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,C:\Users\Public\Music\upd\down.exe,"Tasks, older builds",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,C:\Users\Public\Music\upd\dllhost.exe,"Tasks, older builds",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,WinDefUpd,"Tasks, older builds",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,WinDefUpdBoot,"Tasks, older builds",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,Global\Microsoft.NET_Framework_NGEN_v3.5,Mutexes,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,Global\MicrosoftEdgeUpdate_mutex,Mutexes,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,Local\,Mutexes,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,Global\AutoHuntSlot1,Mutexes,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,Global\AutoHuntSlot2,Mutexes,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,Global\{3A8F2B71-5C4D-4E9A-8B2F-7D1E6C3A9B54},Mutexes,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,HKU\<application pool SID>\Software\Classes\ms-settings\shell\open\command,Registry,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,"""C:\Windows\TEMP\SyncHost.exe"" --no-uac",Registry,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,DelegateExecute,Registry,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,PendingFileRenameOperations,Registry,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,SyncHost.exe,Registry,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,\\.\pipe\<8 to 25 random letters and digits>\pipe\srvsvc,Pipe,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,SeLockMemoryPrivilege,Privilege,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,S-1-5-18,Privilege,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,S-1-5-32-544,Privilege,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,--skip-elevate,Command lines,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,--no-uac,Command lines,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,"/tr""\""C:\WINDOWS\Fonts\SyncHost.exe\""""",Command lines,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,cmd /c ftp -n -s:C:\Windows\Temp\ftpdl.txt,Command lines,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,dfsvc.exe,PE identity,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,AppData\Roaming\SyncData\codex.exe,XenoRAT codex.exe (Kinryū Labs),https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,codex_v1215,XenoRAT codex.exe (Kinryū Labs),https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,SyncCore.exe,XenoRAT codex.exe (Kinryū Labs),https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,NemesIIS Autohunt,"Scanner, on the machine it runs on",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,run.log,"Scanner, on the machine it runs on",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,hit.txt,"Scanner, on the machine it runs on",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,check.txt,"Scanner, on the machine it runs on",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,url.txt,"Scanner, on the machine it runs on",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,ip.txt,"Scanner, on the machine it runs on",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,winsxs.txt,"Scanner, on the machine it runs on",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,xcmd.txt,"Scanner, on the machine it runs on",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,MicrosoftEdgeUpdate,"User-Agent, loader",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,Mozilla/5.0 (Windows NT 10.0; Win64; x64),"User-Agent, scanner",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,autohunt/1.0,"User-Agent, scanner",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,curl/8.5.0,"Client string, senders",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,POST /post.php,Check-in,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,ip=…&country=…&os=…&cpu=…&memory=…&install=…&username=…&hostname=…&domain=…,Check-in,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,POST /iispost.php,Scanner report,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,url=…&machine=…,Scanner report,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,GET /(X(A))/…,"Request line, scanner (also sent by another operator's tool)",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,s,"Request line, scanner (also sent by another operator's tool)",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+string,?x,"Request line, scanner (also sent by another operator's tool)",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+url,hxxps://api.ipify[.]org/,"Public-address lookup (a legitimate service, not an indicator alone)",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+wallet-btc,bc1qkju6wy5uarkwep24weua8qhupw9t20ywv53puv,"Ransomware, from the file (all but the two onion paths and the SimpleX link are in CGSEC's indicator file, article or YARA rule): .locked, RNSMWARE, _hostkey.dat, _progress.dat, !!!READ_ME_TO_RESTORE!",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+url,hxxps://smp12.simplex[.]im/a#aDRQ8WT8WVV9EFCbHPv8Zf8Dp3Q8urOWXOVTx1mdcvo,"Ransomware, from the file (all but the two onion paths and the SimpleX link are in CGSEC's indicator file, article or YARA rule): .locked, RNSMWARE, _hostkey.dat, _progress.dat, !!!READ_ME_TO_RESTORE!",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,211.37.175[.]23,Sent only the vulnerability check,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,144.48.241[.]250,Sent only the vulnerability check,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,212.33.201[.]61,Sent only the vulnerability check,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,64.118.132[.]72,Sent only the vulnerability check,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,69.165.74[.]25,Sent only the vulnerability check,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,196.251.102[.]210:1199,Other operators,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,196.251.102[.]210:3881,Other operators,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,64.89.160[.]67:8080,Other operators,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,64.89.160[.]67:8082,Other operators,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,64.89.160[.]67:5555,Other operators,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,77.239.124[.]139:6488,Other operators,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,142.93.237[.]233,Other operators,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,178.128.245[.]63,Other operators,https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,0c2d17700115010121e5bae76566de8b49e528b74e3c09d3a5a1bd67c1843d6d,"Another operator's Go DDoS bot, win.exe: sha256 (already on MalwareBazaar, with no family name), from (already on URLhaus and in Field Effect's indicators), C2 over plain TCP (already on ThreatFox, fi",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+url,hxxp://160.119.71[.]127/bins/win.exe,"Another operator's Go DDoS bot, win.exe: sha256 (already on MalwareBazaar, with no family name), from (already on URLhaus and in Field Effect's indicators), C2 over plain TCP (already on ThreatFox, fi",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,160.119.71[.]127:18129,"Another operator's Go DDoS bot, win.exe: sha256 (already on MalwareBazaar, with no family name), from (already on URLhaus and in Field Effect's indicators), C2 over plain TCP (already on ThreatFox, fi",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+ip,91.92.47[.]16,"Another operator's Go DDoS bot, win.exe: sha256 (already on MalwareBazaar, with no family name), from (already on URLhaus and in Field Effect's indicators), C2 over plain TCP (already on ThreatFox, fi",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/
+sha256,014e687f5e236426664663fbba965445114e40c97a3ce4cf714d97e581d76207,"Another operator's Go DDoS bot, win.exe: sha256 (already on MalwareBazaar, with no family name), from (already on URLhaus and in Field Effect's indicators), C2 over plain TCP (already on ThreatFox, fi",https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/

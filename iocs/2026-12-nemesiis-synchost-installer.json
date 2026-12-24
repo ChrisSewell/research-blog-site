@@ -1,0 +1,729 @@
+{
+  "post": "https://research.devwr.com/posts/2026-12-nemesiis-synchost-installer/",
+  "title": "NemesIIS Autohunt's SyncHost installer: every server it installs on becomes a mirror, and one bug can restart it more than once a second",
+  "date": "2026-12-24",
+  "note": "Values are defanged: [.] for dots in hosts and IPs, hxxp for http. Refang before use.",
+  "license": "CC BY 4.0",
+  "indicators": [
+    {
+      "type": "sha256",
+      "value": "487fb9113d11a7fb17c9c44373ffa338536c4a8a414788525466f8933454bada",
+      "context": "build A, SyncHost.exe / CGSEC; on MalwareBazaar and VirusTotal"
+    },
+    {
+      "type": "sha256",
+      "value": "bb362a207561565280fefe0676185bd80e48b0ff6779af06d778fa96e4c2430b",
+      "context": "build B, SyncHost.exe / CGSEC; I added it to MalwareBazaar on 24 Dec"
+    },
+    {
+      "type": "sha256",
+      "value": "49ebde365694456a28c7d15611a24cafa284637d45c34b4b61d0aee1f333364f",
+      "context": "17 Dec build, SyncHost.exe / CGSEC"
+    },
+    {
+      "type": "sha256",
+      "value": "3915ffe2f8f9bf922b3c2932bc36567d3502eb3d4ea39c6227ebb178715e5647",
+      "context": "iisadmin.exe.exe build / ESET (as SHA-1), Beazley, Aliyev, Microsoft, Darktrace"
+    },
+    {
+      "type": "sha256",
+      "value": "88e93161d166a8ea801c68cb9e9539faf5965e76fd0520b179f3e20ce85641f6",
+      "context": "11 Dec build (UPX) / CGSEC"
+    },
+    {
+      "type": "sha256",
+      "value": "ab6d56fbb84f2a0ec4907c4ce75c5d5d79181c5a4a5554e5054460f826818bf2",
+      "context": "16 Nov build / CGSEC"
+    },
+    {
+      "type": "sha256",
+      "value": "af0dd4cca95985acfeea79f51fd864d0219041b6121edd1bb1216ac156fec18e",
+      "context": "22 Oct build, unpacked / CGSEC"
+    },
+    {
+      "type": "sha256",
+      "value": "f16c65dedf8f35e58716c488393555564f076a6407636b1d691dc6674b5f4446",
+      "context": "22 Oct build (UPX) / CGSEC"
+    },
+    {
+      "type": "sha256",
+      "value": "db13c42b90de58e9e12a98d6fee80de1b41846d065f06791cd06e6def110dc30",
+      "context": "9 Oct build / CGSEC"
+    },
+    {
+      "type": "sha256",
+      "value": "80bb5c47bdc7eb40988c0eb6aac8923b4681d868d304c1e3089a222358f21194",
+      "context": "6 Oct build / CGSEC"
+    },
+    {
+      "type": "sha256",
+      "value": "1f92fe427af350448430980b497793cc5c5de9c0196142dc475251e6c14c6e2f",
+      "context": "two more SyncHost.exe builds (17 and 16 Dec) / CGSEC's indicator file; outside the nine builds read here"
+    },
+    {
+      "type": "sha256",
+      "value": "a00f56f59e9cce16cbb2b1693f55286333cfa9e20ff76a41adddc0cfcf32748e",
+      "context": "two more SyncHost.exe builds (17 and 16 Dec) / CGSEC's indicator file; outside the nine builds read here"
+    },
+    {
+      "type": "sha256",
+      "value": "140196d9132a30e2fede3a0238458e1d0197a2898c65ad4cc08dcd47a9e79ccd",
+      "context": "PrintNotifyPotato carried by build A (public tool) / New"
+    },
+    {
+      "type": "sha256",
+      "value": "09146386e500d767b93fcef3fb2a1c636aa30333696f962989e67383794b97d7",
+      "context": "codex.exe, XenoRAT / Kinry\u016b Labs; CGSEC"
+    },
+    {
+      "type": "sha256",
+      "value": "31e2935ceaf6df92846654b8b03012efe3dfb82e372c1b854ce9aa0fe0157930",
+      "context": "payload hashes allowed by the 17 Dec build; not on MalwareBazaar / New"
+    },
+    {
+      "type": "sha256",
+      "value": "6acce1daa069ee8622c3435da37864011bf2758c57b1e57ee8c720001bf0805a",
+      "context": "payload hashes allowed by the 17 Dec build; not on MalwareBazaar / New"
+    },
+    {
+      "type": "sha256",
+      "value": "af2a399e180fe015f6abc9825b1628257f817ed804ec8cdfc25d0a13b60339c8",
+      "context": "payload hashes allowed by the 17 Dec build; not on MalwareBazaar / New"
+    },
+    {
+      "type": "sha256",
+      "value": "02c28d2dc4913434607a15947b93dc7c6185f7009f190bac8fc648e2d681fd41",
+      "context": "scanner, 13 Dec / ESET (as SHA-1), Beazley, Aliyev, Microsoft"
+    },
+    {
+      "type": "sha256",
+      "value": "31ded54b265bfca16fcf092de87066e39c57c492a80ad967b5d4cc21998c7ac3",
+      "context": "scanner, 14 Dec / Microsoft, Aliyev"
+    },
+    {
+      "type": "sha256",
+      "value": "4a8002080f0c045d774aabe960d858d1cb034ecd9a6d895d2c500d713be12e04",
+      "context": "ransomware csrss.exe / CGSEC"
+    },
+    {
+      "type": "domain",
+      "value": "site.cliudbet[.]com",
+      "context": "check-in, POST /post.php, port 80 / CGSEC; also on ThreatFox"
+    },
+    {
+      "type": "domain",
+      "value": "ffokikll.cliudbet[.]com",
+      "context": "sys/abc.txt, /sys/sources.txt, /sys/SyncHost.exe, /sys/FileSync.exe, /sys/codex.exe / host and /sys/abc.txt: CGSEC; also on ThreatFox. /sys/sources.txt, /sys/SyncHost.exe and /sys/FileSync.exe: New. /"
+    },
+    {
+      "type": "domain",
+      "value": "au.cliudbet[.]com",
+      "context": "FTP, login 123/123: SyncHost.exe, FileSync.exe, ApplicationFrameHost.exe, codex.exe / host name CGSEC; role New; I added it to ThreatFox on 24 Dec"
+    },
+    {
+      "type": "domain",
+      "value": "server.cliudbet[.]com",
+      "context": "XenoRAT callback / Kinry\u016b Labs"
+    },
+    {
+      "type": "ip",
+      "value": "64.118.150[.]60",
+      "context": "XenoRAT callback / Kinry\u016b Labs"
+    },
+    {
+      "type": "domain",
+      "value": "my.robifirex[.]com",
+      "context": "sys/SyncHost.exe, /sys/abc.txt / New; I added it to ThreatFox on 24 Dec"
+    },
+    {
+      "type": "domain",
+      "value": "site.vietnam852[.]com",
+      "context": "hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b"
+    },
+    {
+      "type": "domain",
+      "value": "ftp.vietnam852[.]com",
+      "context": "hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b"
+    },
+    {
+      "type": "domain",
+      "value": "i.vietnam852[.]com",
+      "context": "hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b"
+    },
+    {
+      "type": "domain",
+      "value": "site.jiancai008[.]com",
+      "context": "hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b"
+    },
+    {
+      "type": "domain",
+      "value": "i.jiancai008[.]com",
+      "context": "hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b"
+    },
+    {
+      "type": "domain",
+      "value": "ftp.jiancai008[.]com",
+      "context": "hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b"
+    },
+    {
+      "type": "domain",
+      "value": "x.tustx[.]cc",
+      "context": "hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b"
+    },
+    {
+      "type": "domain",
+      "value": "x.trustx[.]cc",
+      "context": "hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b"
+    },
+    {
+      "type": "domain",
+      "value": "i.zhzy999[.]net",
+      "context": "hosts of the October to mid-December builds and the scanner / Fortinet, ESET, Microsoft, Darktrace, Aliyev, CGSEC; Tencent published the zhzy999 domain in 2019 and the jiancai008 domain in 2020, and b"
+    },
+    {
+      "type": "ip",
+      "value": "62.84.182[.]254",
+      "context": "Addresses the operator's names pointed at. Nothing shows that the operator owns either machine, and both may be compromised servers; answered as Microsoft-IIS/10.0:"
+    },
+    {
+      "type": "ip",
+      "value": "177.104.169[.]18",
+      "context": "possibly a compromised server: behind ffokikll. and site. on 17 Dec; before that the address behind the scanner's two reporting hosts / Microsoft, Darktrace, CGSEC"
+    },
+    {
+      "type": "ip",
+      "value": "144.91.90[.]68",
+      "context": "Infected servers. The addresses that served /images/SyncHost.exe are victims, not operator infrastructure; for and that is an inference, and for nothing shows whether it is a victim or the operator's "
+    },
+    {
+      "type": "ip",
+      "value": "103.242.27[.]141",
+      "context": "Infected servers. The addresses that served /images/SyncHost.exe are victims, not operator infrastructure; for and that is an inference, and for nothing shows whether it is a victim or the operator's "
+    },
+    {
+      "type": "ip",
+      "value": "180.140.163[.]190",
+      "context": "Infected servers. The addresses that served /images/SyncHost.exe are victims, not operator infrastructure; for and that is an inference, and for nothing shows whether it is a victim or the operator's "
+    },
+    {
+      "type": "ip",
+      "value": "98.87.243[.]128",
+      "context": "infected server (victim), not operator infrastructure: served /images/SyncHost.exe on 24 Dec / New; on URLhaus since 24 Dec"
+    },
+    {
+      "type": "ip",
+      "value": "54.80.35[.]151",
+      "context": "infected server (victim), not operator infrastructure: served /images/SyncHost.exe on 24 Dec / New; on URLhaus since 24 Dec"
+    },
+    {
+      "type": "ip",
+      "value": "103.151.53[.]149",
+      "context": "infected server (victim), not operator infrastructure: served /images/SyncHost.exe from 18 Dec / URLhaus, through CGSEC"
+    },
+    {
+      "type": "host-artifact",
+      "value": "C:\\Windows\\Fonts\\SyncHost.exe",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "C:\\Windows\\Fonts\\Microsoft\\",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "FileSync.exe",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "ApplicationFrameHost.exe",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "codex.exe",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "run.txt",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "_lst.tmp",
+      "context": "Files"
+    },
+    {
+      "type": "host-artifact",
+      "value": "SyncHost.exe",
+      "context": "Files"
+    },
+    {
+      "type": "string",
+      "value": "<IIS virtual directory>\\images\\SyncHost.exe",
+      "context": "Files, mirror"
+    },
+    {
+      "type": "string",
+      "value": "<IIS virtual directory>\\images\\abc.txt",
+      "context": "Files, mirror"
+    },
+    {
+      "type": "string",
+      "value": "sources.txt",
+      "context": "Files, lists"
+    },
+    {
+      "type": "string",
+      "value": "C:\\Windows\\System32",
+      "context": "Files, lists"
+    },
+    {
+      "type": "string",
+      "value": "C:\\Windows\\System32\\inetsrv",
+      "context": "Files, lists"
+    },
+    {
+      "type": "string",
+      "value": "C:\\Windows\\Temp",
+      "context": "Files, lists"
+    },
+    {
+      "type": "host-artifact",
+      "value": "pubip.txt",
+      "context": "Files in C:\\Windows\\Temp, from the delivery commands"
+    },
+    {
+      "type": "host-artifact",
+      "value": "sources.txt",
+      "context": "Files in C:\\Windows\\Temp, from the delivery commands"
+    },
+    {
+      "type": "host-artifact",
+      "value": "ftp.txt",
+      "context": "Files in C:\\Windows\\Temp, from the delivery commands"
+    },
+    {
+      "type": "host-artifact",
+      "value": "_dl.tmp",
+      "context": "Files in C:\\Windows\\Temp, from the delivery commands"
+    },
+    {
+      "type": "host-artifact",
+      "value": "dl_err.txt",
+      "context": "Files in C:\\Windows\\Temp, from the delivery commands"
+    },
+    {
+      "type": "host-artifact",
+      "value": "ftpdl.txt",
+      "context": "Files in C:\\Windows\\Temp, from the installer"
+    },
+    {
+      "type": "host-artifact",
+      "value": "PNP_<number>.exe",
+      "context": "Files in C:\\Windows\\Temp, from the installer"
+    },
+    {
+      "type": "host-artifact",
+      "value": "kill.txt",
+      "context": "Files in C:\\Windows\\Temp, from the installer"
+    },
+    {
+      "type": "string",
+      "value": "%ProgramData%\\Microsoft.NET\\Framework\\v3.5",
+      "context": "Other install folders"
+    },
+    {
+      "type": "string",
+      "value": "%ProgramData%\\Microsoft.NET",
+      "context": "Other install folders"
+    },
+    {
+      "type": "string",
+      "value": "C:\\Windows\\Temp\\Microsoft.NET",
+      "context": "Other install folders"
+    },
+    {
+      "type": "string",
+      "value": "%TEMP%\\MicrosoftEdgeUpdate",
+      "context": "Other install folders"
+    },
+    {
+      "type": "string",
+      "value": "%ProgramData%\\MicrosoftEdgeUpdate",
+      "context": "Other install folders"
+    },
+    {
+      "type": "string",
+      "value": "C:\\Users\\Public\\MicrosoftEdgeUpdate",
+      "context": "Other install folders"
+    },
+    {
+      "type": "string",
+      "value": "\\Microsoft\\Windows\\.NET Framework\\.NET Framework NGEN v3.5.30729.5420 Boot",
+      "context": "Tasks"
+    },
+    {
+      "type": "string",
+      "value": "\u2026 5420 <payload>",
+      "context": "Tasks"
+    },
+    {
+      "type": "string",
+      "value": "\u2026 5420 <payload> Boot",
+      "context": "Tasks"
+    },
+    {
+      "type": "string",
+      "value": "MicrosoftEdgeUpdateTaskMachineCore",
+      "context": "Tasks"
+    },
+    {
+      "type": "string",
+      "value": "\u2026 5420 HourlyUpdate",
+      "context": "Tasks, older builds"
+    },
+    {
+      "type": "string",
+      "value": "C:\\ProgramData\\Microsoft\\Windows\\upd\\down.exe",
+      "context": "Tasks, older builds"
+    },
+    {
+      "type": "string",
+      "value": "C:\\Users\\Public\\Music\\upd\\down.exe",
+      "context": "Tasks, older builds"
+    },
+    {
+      "type": "string",
+      "value": "C:\\Users\\Public\\Music\\upd\\dllhost.exe",
+      "context": "Tasks, older builds"
+    },
+    {
+      "type": "string",
+      "value": "WinDefUpd",
+      "context": "Tasks, older builds"
+    },
+    {
+      "type": "string",
+      "value": "WinDefUpdBoot",
+      "context": "Tasks, older builds"
+    },
+    {
+      "type": "string",
+      "value": "Global\\Microsoft.NET_Framework_NGEN_v3.5",
+      "context": "Mutexes"
+    },
+    {
+      "type": "string",
+      "value": "Global\\MicrosoftEdgeUpdate_mutex",
+      "context": "Mutexes"
+    },
+    {
+      "type": "string",
+      "value": "Local\\",
+      "context": "Mutexes"
+    },
+    {
+      "type": "string",
+      "value": "Global\\AutoHuntSlot1",
+      "context": "Mutexes"
+    },
+    {
+      "type": "string",
+      "value": "Global\\AutoHuntSlot2",
+      "context": "Mutexes"
+    },
+    {
+      "type": "string",
+      "value": "Global\\{3A8F2B71-5C4D-4E9A-8B2F-7D1E6C3A9B54}",
+      "context": "Mutexes"
+    },
+    {
+      "type": "string",
+      "value": "HKU\\<application pool SID>\\Software\\Classes\\ms-settings\\shell\\open\\command",
+      "context": "Registry"
+    },
+    {
+      "type": "string",
+      "value": "\"C:\\Windows\\TEMP\\SyncHost.exe\" --no-uac",
+      "context": "Registry"
+    },
+    {
+      "type": "string",
+      "value": "DelegateExecute",
+      "context": "Registry"
+    },
+    {
+      "type": "string",
+      "value": "PendingFileRenameOperations",
+      "context": "Registry"
+    },
+    {
+      "type": "string",
+      "value": "SyncHost.exe",
+      "context": "Registry"
+    },
+    {
+      "type": "string",
+      "value": "\\\\.\\pipe\\<8 to 25 random letters and digits>\\pipe\\srvsvc",
+      "context": "Pipe"
+    },
+    {
+      "type": "string",
+      "value": "SeLockMemoryPrivilege",
+      "context": "Privilege"
+    },
+    {
+      "type": "string",
+      "value": "S-1-5-18",
+      "context": "Privilege"
+    },
+    {
+      "type": "string",
+      "value": "S-1-5-32-544",
+      "context": "Privilege"
+    },
+    {
+      "type": "string",
+      "value": "--skip-elevate",
+      "context": "Command lines"
+    },
+    {
+      "type": "string",
+      "value": "--no-uac",
+      "context": "Command lines"
+    },
+    {
+      "type": "string",
+      "value": "/tr\"\\\"C:\\WINDOWS\\Fonts\\SyncHost.exe\\\"\"",
+      "context": "Command lines"
+    },
+    {
+      "type": "string",
+      "value": "cmd /c ftp -n -s:C:\\Windows\\Temp\\ftpdl.txt",
+      "context": "Command lines"
+    },
+    {
+      "type": "string",
+      "value": "dfsvc.exe",
+      "context": "PE identity"
+    },
+    {
+      "type": "string",
+      "value": "AppData\\Roaming\\SyncData\\codex.exe",
+      "context": "XenoRAT codex.exe (Kinry\u016b Labs)"
+    },
+    {
+      "type": "string",
+      "value": "codex_v1215",
+      "context": "XenoRAT codex.exe (Kinry\u016b Labs)"
+    },
+    {
+      "type": "string",
+      "value": "SyncCore.exe",
+      "context": "XenoRAT codex.exe (Kinry\u016b Labs)"
+    },
+    {
+      "type": "string",
+      "value": "NemesIIS Autohunt",
+      "context": "Scanner, on the machine it runs on"
+    },
+    {
+      "type": "string",
+      "value": "run.log",
+      "context": "Scanner, on the machine it runs on"
+    },
+    {
+      "type": "string",
+      "value": "hit.txt",
+      "context": "Scanner, on the machine it runs on"
+    },
+    {
+      "type": "string",
+      "value": "check.txt",
+      "context": "Scanner, on the machine it runs on"
+    },
+    {
+      "type": "string",
+      "value": "url.txt",
+      "context": "Scanner, on the machine it runs on"
+    },
+    {
+      "type": "string",
+      "value": "ip.txt",
+      "context": "Scanner, on the machine it runs on"
+    },
+    {
+      "type": "string",
+      "value": "winsxs.txt",
+      "context": "Scanner, on the machine it runs on"
+    },
+    {
+      "type": "string",
+      "value": "xcmd.txt",
+      "context": "Scanner, on the machine it runs on"
+    },
+    {
+      "type": "string",
+      "value": "MicrosoftEdgeUpdate",
+      "context": "User-Agent, loader"
+    },
+    {
+      "type": "string",
+      "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+      "context": "User-Agent, scanner"
+    },
+    {
+      "type": "string",
+      "value": "autohunt/1.0",
+      "context": "User-Agent, scanner"
+    },
+    {
+      "type": "string",
+      "value": "curl/8.5.0",
+      "context": "Client string, senders"
+    },
+    {
+      "type": "string",
+      "value": "POST /post.php",
+      "context": "Check-in"
+    },
+    {
+      "type": "string",
+      "value": "ip=\u2026&country=\u2026&os=\u2026&cpu=\u2026&memory=\u2026&install=\u2026&username=\u2026&hostname=\u2026&domain=\u2026",
+      "context": "Check-in"
+    },
+    {
+      "type": "string",
+      "value": "POST /iispost.php",
+      "context": "Scanner report"
+    },
+    {
+      "type": "string",
+      "value": "url=\u2026&machine=\u2026",
+      "context": "Scanner report"
+    },
+    {
+      "type": "string",
+      "value": "GET /(X(A))/\u2026",
+      "context": "Request line, scanner (also sent by another operator's tool)"
+    },
+    {
+      "type": "string",
+      "value": "s",
+      "context": "Request line, scanner (also sent by another operator's tool)"
+    },
+    {
+      "type": "string",
+      "value": "?x",
+      "context": "Request line, scanner (also sent by another operator's tool)"
+    },
+    {
+      "type": "url",
+      "value": "hxxps://api.ipify[.]org/",
+      "context": "Public-address lookup (a legitimate service, not an indicator alone)"
+    },
+    {
+      "type": "wallet-btc",
+      "value": "bc1qkju6wy5uarkwep24weua8qhupw9t20ywv53puv",
+      "context": "Ransomware, from the file (all but the two onion paths and the SimpleX link are in CGSEC's indicator file, article or YARA rule): .locked, RNSMWARE, _hostkey.dat, _progress.dat, !!!READ_ME_TO_RESTORE!"
+    },
+    {
+      "type": "url",
+      "value": "hxxps://smp12.simplex[.]im/a#aDRQ8WT8WVV9EFCbHPv8Zf8Dp3Q8urOWXOVTx1mdcvo",
+      "context": "Ransomware, from the file (all but the two onion paths and the SimpleX link are in CGSEC's indicator file, article or YARA rule): .locked, RNSMWARE, _hostkey.dat, _progress.dat, !!!READ_ME_TO_RESTORE!"
+    },
+    {
+      "type": "ip",
+      "value": "211.37.175[.]23",
+      "context": "Sent only the vulnerability check"
+    },
+    {
+      "type": "ip",
+      "value": "144.48.241[.]250",
+      "context": "Sent only the vulnerability check"
+    },
+    {
+      "type": "ip",
+      "value": "212.33.201[.]61",
+      "context": "Sent only the vulnerability check"
+    },
+    {
+      "type": "ip",
+      "value": "64.118.132[.]72",
+      "context": "Sent only the vulnerability check"
+    },
+    {
+      "type": "ip",
+      "value": "69.165.74[.]25",
+      "context": "Sent only the vulnerability check"
+    },
+    {
+      "type": "ip",
+      "value": "196.251.102[.]210:1199",
+      "context": "Other operators"
+    },
+    {
+      "type": "ip",
+      "value": "196.251.102[.]210:3881",
+      "context": "Other operators"
+    },
+    {
+      "type": "ip",
+      "value": "64.89.160[.]67:8080",
+      "context": "Other operators"
+    },
+    {
+      "type": "ip",
+      "value": "64.89.160[.]67:8082",
+      "context": "Other operators"
+    },
+    {
+      "type": "ip",
+      "value": "64.89.160[.]67:5555",
+      "context": "Other operators"
+    },
+    {
+      "type": "ip",
+      "value": "77.239.124[.]139:6488",
+      "context": "Other operators"
+    },
+    {
+      "type": "ip",
+      "value": "142.93.237[.]233",
+      "context": "Other operators"
+    },
+    {
+      "type": "ip",
+      "value": "178.128.245[.]63",
+      "context": "Other operators"
+    },
+    {
+      "type": "sha256",
+      "value": "0c2d17700115010121e5bae76566de8b49e528b74e3c09d3a5a1bd67c1843d6d",
+      "context": "Another operator's Go DDoS bot, win.exe: sha256 (already on MalwareBazaar, with no family name), from (already on URLhaus and in Field Effect's indicators), C2 over plain TCP (already on ThreatFox, fi"
+    },
+    {
+      "type": "url",
+      "value": "hxxp://160.119.71[.]127/bins/win.exe",
+      "context": "Another operator's Go DDoS bot, win.exe: sha256 (already on MalwareBazaar, with no family name), from (already on URLhaus and in Field Effect's indicators), C2 over plain TCP (already on ThreatFox, fi"
+    },
+    {
+      "type": "ip",
+      "value": "160.119.71[.]127:18129",
+      "context": "Another operator's Go DDoS bot, win.exe: sha256 (already on MalwareBazaar, with no family name), from (already on URLhaus and in Field Effect's indicators), C2 over plain TCP (already on ThreatFox, fi"
+    },
+    {
+      "type": "ip",
+      "value": "91.92.47[.]16",
+      "context": "Another operator's Go DDoS bot, win.exe: sha256 (already on MalwareBazaar, with no family name), from (already on URLhaus and in Field Effect's indicators), C2 over plain TCP (already on ThreatFox, fi"
+    },
+    {
+      "type": "sha256",
+      "value": "014e687f5e236426664663fbba965445114e40c97a3ce4cf714d97e581d76207",
+      "context": "Another operator's Go DDoS bot, win.exe: sha256 (already on MalwareBazaar, with no family name), from (already on URLhaus and in Field Effect's indicators), C2 over plain TCP (already on ThreatFox, fi"
+    }
+  ]
+}
