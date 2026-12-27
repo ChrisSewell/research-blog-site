@@ -1,0 +1,4 @@
+type,value,context,post
+ip,36.112.194[.]221,"MCP secret harvester (tools/call read_file), 24 Dec 2026",https://research.devwr.com/posts/2026-12-mcp-honeypot-week/
+ip,114.244.130[.]28,"same tool, stopped at tools/list, 24 Dec 2026",https://research.devwr.com/posts/2026-12-mcp-honeypot-week/
+ip,134.122.123[.]218,MCPFORGE / CVE-2026-42271 exploit (see earlier post),https://research.devwr.com/posts/2026-12-mcp-honeypot-week/

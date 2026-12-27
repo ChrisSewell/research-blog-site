@@ -1,0 +1,24 @@
+{
+  "post": "https://research.devwr.com/posts/2026-12-mcp-honeypot-week/",
+  "title": "A week on an MCP honeypot: who reads your secrets",
+  "date": "2026-12-27",
+  "note": "Values are defanged: [.] for dots in hosts and IPs, hxxp for http. Refang before use.",
+  "license": "CC BY 4.0",
+  "indicators": [
+    {
+      "type": "ip",
+      "value": "36.112.194[.]221",
+      "context": "MCP secret harvester (tools/call read_file), 24 Dec 2026"
+    },
+    {
+      "type": "ip",
+      "value": "114.244.130[.]28",
+      "context": "same tool, stopped at tools/list, 24 Dec 2026"
+    },
+    {
+      "type": "ip",
+      "value": "134.122.123[.]218",
+      "context": "MCPFORGE / CVE-2026-42271 exploit (see earlier post)"
+    }
+  ]
+}
