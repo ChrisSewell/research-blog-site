@@ -6,7 +6,7 @@ e40c6a7d3608fee161b222231d92a107f0eaf31de74ae36f29d7a639350de556  ./.well-known/
 573bc853a1e30f30b297b190b9da8b099af373e129085c7caaaf5788ff522a9e  ./css/site.min.573bc853a1e30f30b297b190b9da8b099af373e129085c7caaaf5788ff522a9e.css
 9a8e75481990bef7fda61a02f5badc30d1cdf367c887ce1de7a9c06528c7f143  ./favicon.svg
 e7b88f5946e83f15d380b7f4dada44bb13adca9a2e1cc722f389c95b5515147f  ./index.html
-3b58dd20368e901d77bd132bb3120c6d8db226d1bc6f4b9a50b1c0f5d9fd338a  ./index.xml
+72f593bd4afd58292500752e9f163111ebfbd4c543d435046b3d60063aed9a65  ./index.xml
 7f5d9a9799c03bd35571a3fbf115d7a5ac3626650190107b6ed92678abab5957  ./iocs/2026-11-diicot-rootkit-kit.csv
 4a7bfab4d64231278119cc23db7cb14f39a53dd188c8f84401b1bff570efd7e2  ./iocs/2026-11-diicot-rootkit-kit.json
 e6c0541760c06f509ae56db0df84f37af60140106d89bb6ce17a6f931089070a  ./iocs/2026-11-eni-probe-zig-bot.csv
@@ -50,7 +50,7 @@ bc02e4bca6893d917499536cdd178f057677533b28e1a22b59fcba9b4b0d3411  ./posts/2026-1
 b8dafd53304e6e8dc8034137482447a4c7603e7328e8d638bfd459a177cb5c87  ./posts/2026-11-systemd-baby/index.html
 e315e13cec0f4f693a9457a361d6d5b52c23f446b150e1c023b4e72218f30579  ./posts/2026-12-ddos-agent-beekeeper/index.html
 0afb0381b24e6c33299e1b772053a9d939d87f286acb0a3ed4e1d1e720a2a680  ./posts/2026-12-leaked-env-password/index.html
-3c0fad2c41af07d4a396db19a19e47366d4a0fe40bfbc748dd4f64e9c75f20e5  ./posts/2026-12-litellm-mcpforge-in-the-wild/index.html
+119ae4c232fa00676200fe88a4f535574abbbbbfbf18bbc5509987b4ed89cc95  ./posts/2026-12-litellm-mcpforge-in-the-wild/index.html
 fa649d368994d523f1249e6757c5c2fc97552a8eb807ed1f3cfd7f1527a899ba  ./posts/2026-12-mcp-honeypot-week/index.html
 f34e03f0ab038ed79ee4d5515fed0ca0042f184bc0cc008fc9c7d263c46d75b2  ./posts/2026-12-nemesiis-synchost-installer/index.html
 62fa3b24c7237591469f399b93d4f42bd1006fee44047c9d0e7faad5cdf8bd2c  ./posts/2026-12-nemesiis-synchost-short/index.html
@@ -59,7 +59,7 @@ fd89345af6aca5dab85f2aa6a830e270a362b1fa6b5f19607ddd773a081ed651  ./robots.txt
 265a9381d0f75cdfeec5465ba909579f494c54315eb6b4c3c2c9986f7bc3a71f  ./series/2345-stub/index.html
 54e5ebae2a159fb67fd229e42d952b640887df99696ec05f5b0354bcdef6e227  ./series/index.html
 23dae5ffdb4d7876043cef15a97e48ed2ebddf892ee03ae4b0c441c8e774da91  ./series/planted-credentials/index.html
-9d5af79108b947fc68c879d8e12610508d0a3a520cf1c7a4fe740e7672ea1a87  ./sitemap.xml
+01077c33c04d424c3a7df217bf3cc0d2c121fa5c685468e6ee80a6926859cf22  ./sitemap.xml
 c50db6837a50dc6a6b2fb6d51c554a5b9dd6fc91c450bf4961d686fd9c6def52  ./tags/ai-infrastructure/index.html
 a5d6e85ba11d502bbd0389b10a9d7e342ab6de9d77dc61787dcdbbbf9fce72c4  ./tags/ai-keys/index.html
 5d4f30f18e65a21f12ff31fd86ab97b17c2c3f601c7daba9a8a177845a03b77e  ./tags/android/index.html
