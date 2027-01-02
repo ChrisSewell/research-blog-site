@@ -1,0 +1,139 @@
+{
+  "post": "https://research.devwr.com/posts/2026-12-litellm-guardrail-campaign/",
+  "title": "A reverse shell dressed as a LiteLLM guardrail: ten days, five sources, then a miner and a scanner",
+  "date": "2027-01-01",
+  "note": "Values are defanged: [.] for dots in hosts and IPs, hxxp for http. Refang before use.",
+  "license": "CC BY 4.0",
+  "indicators": [
+    {
+      "type": "ip",
+      "value": "149.36.50[.]165",
+      "context": "source, 23 Dec 2026"
+    },
+    {
+      "type": "ip",
+      "value": "195.86.24[.]136",
+      "context": "source, 22 Dec (Langflow) and 27 Dec 2026"
+    },
+    {
+      "type": "ip",
+      "value": "79.142.77[.]73",
+      "context": "source, 29 Dec 2026"
+    },
+    {
+      "type": "ip",
+      "value": "146.70.176[.]247",
+      "context": "source, 29 Dec 2026 (Langflow and LiteLLM)"
+    },
+    {
+      "type": "ip",
+      "value": "161.129.60[.]43",
+      "context": "source, 1 Jan 2027"
+    },
+    {
+      "type": "ip",
+      "value": "105.155.114[.]195:443",
+      "context": "reverse-shell callback"
+    },
+    {
+      "type": "ip",
+      "value": "41.250.239[.]6:443",
+      "context": "reverse-shell callback"
+    },
+    {
+      "type": "ip",
+      "value": "105.156.194[.]162:443",
+      "context": "reverse-shell callback"
+    },
+    {
+      "type": "domain",
+      "value": "path1.redirectmeplease[.]online:443",
+      "context": "callback and beacon, all visits"
+    },
+    {
+      "type": "url",
+      "value": "hxxps://c2-stage0-counter.intkhabhaik.workers[.]dev/s0/20261229.2/deploy.served.sh",
+      "context": ""
+    },
+    {
+      "type": "url",
+      "value": "hxxps://0c341048.lazyrabbit.pages[.]dev/deploy.served.sh",
+      "context": ""
+    },
+    {
+      "type": "url",
+      "value": "hxxps://stage0-a6590d48.backup-scheduler.workers[.]dev/s0/20261229.2/deploy.served.sh?poc=litellm",
+      "context": ""
+    },
+    {
+      "type": "url",
+      "value": "hxxps://c2-stage0-counter.intkhabhaik.workers[.]dev/s0/20261229.2/deploy.served.sh?poc=litellm",
+      "context": ""
+    },
+    {
+      "type": "url",
+      "value": "hxxps://6a17e88e.lazyrabbit.pages[.]dev/deploy.served.sh",
+      "context": ""
+    },
+    {
+      "type": "url",
+      "value": "hxxps://gitlab[.]com/albertotrindade131/al/-/raw/master/xmrig",
+      "context": ""
+    },
+    {
+      "type": "url",
+      "value": "hxxps://t[.]me/s/nxvscs",
+      "context": "C2 address drop"
+    },
+    {
+      "type": "domain",
+      "value": "linux-c2-scanner-collector.intkhabhaik.workers[.]dev",
+      "context": ""
+    },
+    {
+      "type": "domain",
+      "value": "sitego-inapic-ro.pages[.]dev",
+      "context": "bootstrap.sh and scanner programs"
+    },
+    {
+      "type": "sha256",
+      "value": "af3522372191cfd4b10dd38184497856f790bc2f0a16a3e445d74c490dbb97f2",
+      "context": "linux-qualifier-amd64"
+    },
+    {
+      "type": "sha256",
+      "value": "18757845b14651b7425a49f57b1f25b5891583dd929f0c834bc6c7f171abbac5",
+      "context": "linux-scanner-runner-amd64"
+    },
+    {
+      "type": "sha256",
+      "value": "717e0c03ced1a3f828a38bcc18cea587666e5c848410f335cb8a4a482c7c9962",
+      "context": "linux-calibrator-amd64"
+    },
+    {
+      "type": "sha256",
+      "value": "bb7013d7bd47f21a8e4487c385ee4f755c030b15f7f3e9fee1a5871c52691a02",
+      "context": "deploy.served.sh, pinned by the loader and captured 1 Jan"
+    },
+    {
+      "type": "wallet-xmr",
+      "value": "84xEjZN7b8hBo1T63p9CVHVFosAcDVjJwCz2ULcsm8mcA97aJHH8bon2bXVjgCENgGicv5YoTjGCadSdfX8k9ngY4zPSbg7",
+      "context": "wallet"
+    },
+    {
+      "type": "wallet-xmr",
+      "value": "84xCQF1uNZdjD2p6p6yuCDiT8jvJC9hsUAtGu1VdvcrFdiepFqSF91HC57Amic85JP76F61kHvGi1McpBY2pP6fTQAcG3Da",
+      "context": "wallet"
+    },
+    {
+      "type": "wallet-xmr",
+      "value": "8BC6KTDbqHfikWeyHpvJRNTbczAWLgf1kUd9mFXn7A5nad2iEgTfen5DdNdG7K5zDgiAfrWzkCNjUF3Wo5odURQHCvmfRhA",
+      "context": "wallet"
+    },
+    {
+      "type": "wallet-xmr",
+      "value": "86HsjX3n9V83kzsyh272reUJAph2csMztaLBmN9VN95fYf2WnA48gozCuMsHcssBiRbWY5zakTT58g6yuWCoL84sDntFiUW",
+      "context": "wallet"
+    }
+  ]
+}
